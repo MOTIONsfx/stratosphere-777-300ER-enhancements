@@ -37,8 +37,8 @@ end
 
 fmsFunctionsDefs["EICASMODES"]={}
 fmsFunctionsDefs["EICASMODES"]["L4"]={"setEicasPage",4}
-fmsFunctionsDefs["EICASMODES"]["L5"]={"setDisetEicasPagesp",9}
-fmsFunctionsDefs["EICASMODES"]["R1"]={"ssetEicasPageetDisp",10}
+fmsFunctionsDefs["EICASMODES"]["L5"]={"setEicasPage",9}
+fmsFunctionsDefs["EICASMODES"]["R1"]={"setEicasPage",10}
 fmsFunctionsDefs["EICASMODES"]["R5"]={"doCMD","Strato/777/commands/glareshield/recall"}
 fmsFunctionsDefs["EICASMODES"]["R6"]={"setpage","EICASSYN"}
 

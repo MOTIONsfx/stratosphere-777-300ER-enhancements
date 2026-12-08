@@ -1,8 +1,6 @@
 fmsPages["DEPARTURES"]=createPage("DEPARTURES")
 fmsPages["DEPARTURES"].getPage=function(self,pgNo,fmsID)--dynamic pages need to be this way
     return{
-        B777DR_backend_depIcao_out
-
         "   "..B777DR_backend_depIcao_out.." DEPARTURES      ",
         "         RTE 1          ",
         "                        ",

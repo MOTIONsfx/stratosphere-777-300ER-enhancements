@@ -9,7 +9,7 @@ checklisthome = {
     [3] = "BEFORE TAXI",
     [4] = "BEFORE TAKEOFF",
     [5] = "AFTER TAKEOFF",
-    [6] = "DECENT",
+    [6] = "DESCENT",
     [7] = "APPROACH",
     [8] = "LANDING",
     [9] = "SHUTDOWN",
@@ -55,7 +55,7 @@ descentchecklist = {
     [2] = 'Notes...........................Checked',
     [3] = 'Autobrake........................... __',
     [4] = 'Landing data.......VREF___, Minimums___',
-    [5] = 'Approach breifing.............Completed'
+    [5] = 'Approach briefing.............Completed'
 }
 approachecklist = {
     [1] = 'Altimeters.......................... __'
@@ -80,7 +80,7 @@ securechecklist = {
 
 NonNormal = {
     [1] = 'UNANNUNCIATED\nCHECKLISTS...',
-    [2] = "APLN GENRL, EMER EOPT,\nDOORS, WINDOWS...",
+    [2] = "APLN GENRL, EMER EQPT,\nDOORS, WINDOWS...",
     [3] = 'AIR SYSTEMS...',
     [4] = 'ANTI-ICE, RAIN...',
     [5] = 'AUTOMATIC FLIGHT...',
@@ -104,7 +104,7 @@ VALUES MEANINGS:
     2 = already checked
     3 = no check available
     4 = no check available checked
-    5, 6, 7 = do not perfrom step
+    5, 6, 7 = do not perform step
 --]]
 preflightchecklistvalues = { 0, 0, 3, 3 }
 bfrstartchecklistvalues = { 0, 0, 0, 0, 0, 0, 0, 3 }

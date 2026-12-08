@@ -4,7 +4,8 @@ fmsPages["INITREF"].getPage=function(self,pgNo,fmsID)
 	local lineB="<APPROACH               "
 --  if simDR_onGround ==1 then
     fmsFunctionsDefs["INITREF"]["L5"]={"setpage","TAKEOFF"}
-    fmsFunctionsDefs["INITREF"]["R6"]={"setpage","MAINT"}
+    -- R6 (MAINT) intentionally left unwired: the MAINT page is not implemented,
+    -- and pointing at it caused a nil-index crash on the next frame.
     lineA="<TAKEOFF                "
     lineB="<APPROACH         MAINT>;r06"
 --  else
