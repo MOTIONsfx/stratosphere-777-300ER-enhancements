@@ -121,7 +121,9 @@ end
 
 function setDref(dref, value)
    local var = find_dataref(dref)
-   var = value
+   if var ~= nil and var.__set ~= nil then
+      var.__set(var, value)
+   end
 end
 
 --*************************************************************************************--
@@ -183,13 +185,13 @@ function efb_home_CMDhandler(phase, duration)
 end
 
 function efb_back_CMDhandler(phase, duration)
-   if phase == 0 and B777DR_efb_page > 1 then
+   if phase == 0 and pages[B777DR_efb_page] then
       B777DR_efb_page = pages[B777DR_efb_page].parent
    end
 end
 
 function efb_pwr_CMDhandler(phase, duration)
-   if phase == 0 and B777DR_efb_page > 1 then
+   if phase == 0 then
       if B777DR_efb_page > 0 then
          B777DR_efb_page = 0
       else

@@ -193,7 +193,7 @@ function make_command_obj(in_cmd, in_name)
 			if self.cmd == nil then
 				self.cmd = XTLuaFindCommand(self.name)
 				if self.cmd == nil then
-					error("Unable to find command:"..name)
+					error("Unable to find command:"..tostring(self.name))
 				end
 			end
 			XTLuaCommandStart(self.cmd)
@@ -202,7 +202,7 @@ function make_command_obj(in_cmd, in_name)
 			if self.cmd == nil then
 				self.cmd = XTLuaFindCommand(self.name)
 				if self.cmd == nil then
-					error("Unable to find command:"..name)
+					error("Unable to find command:"..tostring(self.name))
 				end
 			end
 			XTLuaCommandStop(self.cmd)
@@ -211,7 +211,7 @@ function make_command_obj(in_cmd, in_name)
 			if self.cmd == nil then
 				self.cmd = XTLuaFindCommand(self.name)
 				if self.cmd == nil then
-					error("Unable to find command:"..name)
+					error("Unable to find command:"..tostring(self.name))
 				end
 			end
 			XTLuaCommandOnce(self.cmd)

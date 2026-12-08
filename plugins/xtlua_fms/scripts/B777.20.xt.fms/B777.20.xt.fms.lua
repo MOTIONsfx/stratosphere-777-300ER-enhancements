@@ -183,10 +183,10 @@ function toDMS(value,isLat) -- multiplies each remaining decimal by 60, the conv
 	local prefix=" "
 	--print(value.."d: "..degrees..", m: "..minutes..", s: "..seconds)
 	if isLat then
-		prefix = value > 0 and "N" or "S"
+		prefix = value >= 0 and "N" or "S"
         return string.format(prefix.."%02d`%02d.%1d", intDegrees, minutes, roundFirst(seconds))
 	else
-		prefix = value > 0 and "E" or "W"
+		prefix = value >= 0 and "E" or "W"
         return string.format(prefix.."%03d`%02d.%1d", intDegrees, minutes, roundFirst(seconds))
 	end
 end
@@ -511,11 +511,11 @@ function doNotifications()
 			if v.type == 1 then
 				B777DR_eicas_fmc_messages[0] = 1
 				isError[1] = true
-				return
+				break
 			elseif v.type == 2 then
-				B777DR_eicas_fmc_messages [1] = 1
+				B777DR_eicas_fmc_messages[1] = 1
 				isError[2] = true
-				return
+				break
 			end
 		end
 	end

@@ -104,7 +104,7 @@ function defaultValues()
 			baro_mins_sync = 0, -- 0 = no sync, 1 = sync to capt, 2 = sync to fo
 			gs_mach_indicator = 1, -- 0 = disabled, 1 = enabled
 			transponder_type = 0, -- 0, 1, 2, 3, 4
-			nosewheel_ctrl = 0, -- 0 = independant, 1 = yaw, 2 = roll; will also link rudder to roll while on ground when in roll mode
+			nosewheel_ctrl = 0, -- 0 = independent, 1 = yaw, 2 = roll; will also link rudder to roll while on ground when in roll mode
 			gasper_switch = 0, -- 0 = not installed, 1 = installed
 			takeoff_chk_btn = 0, -- 0 = not installed, 1 = installed
 			--raas = 1,

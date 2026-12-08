@@ -221,7 +221,8 @@ end
 local valIN_fmsO
 
 function validate() -- this function kinda sucks tbh
-	if B777DR_backend_notInDatabase[valIN_fmsO.id == "fmsL" and 1 or 2] == 0 then
+	local idNum = valIN_fmsO.id == "fmsL" and 1 or valIN_fmsO.id == "fmsR" and 2 or nil
+	if idNum ~= nil and B777DR_backend_notInDatabase[idNum] == 0 then
 		valIN_fmsO.scratchpad = ""
 	end
 end
@@ -798,10 +799,10 @@ function fmsFunctions.setdata(fmsO,value)
 		fmsModules[fmsO.id]:notify("entry", entryMsgs[6]) -- INVALID ENTRY
 		return
 	elseif string.len(fmsO["scratchpad"]) > 0 then 
-		calc_stab_trim(fmsModules["data"].grwt, fmsO["scratchpad"])
+		if calc_stab_trim then calc_stab_trim(fmsModules["data"].grwt, fmsO["scratchpad"]) end
 		setFMSData(value, fmsO["scratchpad"])
 	else
-		calc_stab_trim(fmsModules["data"].grwt, fmsModules["data"].cg_mac)
+		if calc_stab_trim then calc_stab_trim(fmsModules["data"].grwt, fmsModules["data"].cg_mac) end
 	end
 	cg_lineLg = string.format("%2.0f%%", tonumber(fmsModules["data"].cg_mac))
    elseif value=="atc" then

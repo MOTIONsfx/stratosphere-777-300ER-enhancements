@@ -60,17 +60,20 @@ end
 
 function utils.split(s, delimiter)
     local result = {};
-    for match in (s..delimiter):gmatch("(.-)"..delimiter) do
+    local pattern = delimiter:gsub("([%^%$%(%)%%%.%[%]%*%+%-%?])", "%%%1")
+    for match in (s..delimiter):gmatch("(.-)"..pattern) do
         table.insert(result, match);
     end
     return result
 end
 
 function utils.pad(str, len, indent) -- constant string length
+    if str:len() > len then str = str:sub(1, len) end
+    local padding = len - str:len()
     if indent then
-        return string.rep(" ", len - str:len())..str
+        return string.rep(" ", padding)..str
     else
-        return str..string.rep(" ", len - str:len())
+        return str..string.rep(" ", padding)
     end
 end
 
