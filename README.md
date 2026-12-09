@@ -1,5 +1,8 @@
 # stratosphere-777-FIXES-AND-IMPROVEMENTS
 
+A copy of the Stratosphere Studios 777-300ER with **23 high-confidence Lua bug fixes** and one added **weather radar control page**.
+
+All changes are in the Lua plugins. After the fixes, all 115 Lua files still parse cleanly. The aircraft's original `README.md` is untouched.
 
 ## What each fix does
 
@@ -29,3 +32,75 @@ One branch checked a misspelled variable, so it was always false. Bottom-pinned 
 
 **9. Log spam**
 Removed a message that printed on every physics frame.
+
+**10. DEPARTURES page crash**
+A stray dataref expression with no comma made the page throw `attempt to call a ... value`. Removing it also stopped every row on the page from being shifted down by one.
+
+**11. EICAS DISPLAY MODES keys**
+Two keys were wired to misspelled handlers (`setDisetEicasPagesp`, `ssetEicasPageetDisp`), so they called a `nil` function. Both now use `setEicasPage`.
+
+**12. INIT REF MAINT crash**
+`R6` pointed at `setpage "MAINT"`, but the MAINT page is not loaded, so the next frame indexed a `nil` page. The binding is removed; the label stays and the key is now inert.
+
+**13. Checklist text typos**
+`DECENT` -> `DESCENT`, `breifing` -> `briefing`, `EMER EOPT` -> `EMER EQPT`, `perfrom` -> `perform`.
+
+**14. EFB power button**
+An outer `> 1` guard made the "turn on" branch unreachable, so the EFB could be switched off but never back on. Power now toggles on from page 0.
+
+**15. EFB BACK button**
+The button indexed `pages[page]` without checking that the page exists, which could nil-index in the off/AviTab states. It now guards `pages[B777DR_efb_page]`.
+
+**16. EFB `setDref` dead write**
+It assigned a local variable and never wrote the dataref. It now calls the dataref wrapper's `__set`.
+
+**17. FMS notification loop**
+A `return` inside the per-CDU loop aborted the whole function, so remaining CDU messages were not scanned and the EICAS FMC flags were not reset. Changed to `break`.
+
+**18. `toDMS` 0-degree hemisphere**
+A coordinate of exactly 0 was formatted as S/W. `value > 0` is now `value >= 0`, so 0 is N/E.
+
+**19. Missing-command error message**
+The error used the undefined global `name`, producing a nil-concatenation error instead of the intended message. It now uses `tostring(self.name)`.
+
+**20. `validate()` center CDU**
+The center CDU checked the right CDU's "not in database" backend flag. L/R are now mapped explicitly and the center CDU is skipped.
+
+**21. `utils.split` / `utils.pad`**
+`split` treated the delimiter as a Lua pattern; it now escapes it. `pad` errored on strings longer than the target width; it now truncates and clamps instead.
+
+**22. `calc_stab_trim` guards**
+`calc_stab_trim` is never defined but was called unguarded from live `setdata` code. The calls are now guarded so a future CG-MAC binding cannot crash.
+
+**23. Comment typo**
+`independant` -> `independent` in the simconfig comment.
+
+## Added: weather radar control page
+
+The 777 ND is X-Plane's own EFIS map instrument (`EFIS_map_s_HM ND` in `777.acf`), so X-Plane 12.3+ draws weather radar returns on it directly. The aircraft already had radar installed in PlaneMaker and a working WXR button, but nothing ever selected a radar mode, so on a cold & dark start the ND stayed blank.
+
+The panel itself is not modelled in 3D, so the full control set lives on a new CDU page.
+
+**Where:** `INDEX` -> `EFIS OPTIONS` -> `RADAR` (left key 6), or `EFIS OPTIONS` bottom-left `<RADAR`.
+
+| Key | Action |
+|-----|--------|
+| L1 / R1 | Radar mode: OFF / TEST / WX / WX+T / MAP / TURB |
+| L2 / R2 | Gain down / up (shows `CAL` in the calibrated 0.95-1.05 band) |
+| L3 / R3 | Antenna tilt down / up (-15 to +15 degrees) |
+| L4 / R4 | STAB / GCS toggle |
+| L5 / R5 | PWS toggle / multi-scan mode (OFF/AUTO/PATH/ALL/ELEV) |
+| L6 / R6 | Auto-tilt toggle / back to EFIS OPTIONS |
+
+Left and right CDUs control the captain and first officer radars separately. Selecting any mode other than `OFF` also switches that side's ND radar display on (the title shows `ND:ON`). The EFIS **WXR** switch / EFIS OPTIONS `WXR` line still turns the display off and on by itself.
+
+**Requires:** X-Plane 12.3 or newer. On older versions the page appears but the controls do nothing.
+
+## Known gaps left alone
+
+These are dormant code paths or features that were never implemented, so nothing was invented:
+
+- `calc_stab_trim` (CG-MAC entry) - no implementation exists; calls are now guarded.
+- `packL` / `packR` / `trimL` / `trimR` and `wai` / `eai_l` / `eai_r` - dead handlers that are never called.
+- `acarsSystem` and `posreport.lua` - dormant; their `dofile`s are commented out.
+- The center-CDU `idNum` ternary is unchanged: the backing arrays only contain L/R entries, so returning a third index would crash.
