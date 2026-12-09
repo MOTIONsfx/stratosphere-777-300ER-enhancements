@@ -107,8 +107,8 @@ handle_pos = globalPropertyf("Strato/777/gear/norm_extnsn")
 acc = globalPropertyi("Strato/777/gear/brake_acc_in_use")
 autobrk_mode = globalPropertyi("Strato/777/gear/autobrake_mode")
 --Hydraulics
-sys_C_press = globalPropertyfae("Strato/777/hydraulics/press", 2)
-sys_R_press = globalPropertyfae("Strato/777/hydraulics/press", 3)
+sys_C_press = globalPropertyiae("Strato/777/hydraulics/press", 2)
+sys_R_press = globalPropertyiae("Strato/777/hydraulics/press", 3)
 stab_cutout_C = globalPropertyi("Strato/777/fctl/stab_cutout_C")
 stab_cutout_R = globalPropertyi("Strato/777/fctl/stab_cutout_R")
 --Flight controls
@@ -207,7 +207,7 @@ end
 function UpdateWindows()
 	for i=1,2 do
 		local act = globalPropertyfae("Strato/777/windows", i)
-		local tgt = globalPropertyfae("Strato/777/windows_tgt", i)
+		local tgt = globalPropertyiae("Strato/777/windows_tgt", i)
 		if get(act) ~= get(tgt) and (get(on_ground) == 1 or get(act) == 0) then
 			if math.abs(get(act) - get(tgt)) < 0.05 then
 				set(act, get(tgt))
@@ -417,11 +417,11 @@ function CheckFail(pump_type, messages)
 		if i > 2 then
 			s = i - 1
 		end
-		local pump_fail = globalPropertyfae("Strato/777/hydraulics/pump/primary/fail", i)
+		local pump_fail = globalPropertyiae("Strato/777/hydraulics/pump/primary/fail", i)
 		local pump_state = globalPropertyiae("Strato/777/hydraulics/pump/primary/state", i)
 		local hyd_press = globalPropertyiae("Strato/777/hydraulics/press", s)
 		if pump_type == 2 then --1 = primary, 2 = demand
-			pump_fail = globalPropertyfae("Strato/777/hydraulics/pump/demand/fail", i)
+			pump_fail = globalPropertyiae("Strato/777/hydraulics/pump/demand/fail", i)
 			pump_state = globalPropertyiae("Strato/777/hydraulics/pump/demand/state", i)
 		end
 		if (get(pump_fail) == 1 and get(pump_state) > 0) or (get(hyd_press) > 1200 and get(hyd_press) < 1800) then

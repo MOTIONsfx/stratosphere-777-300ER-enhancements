@@ -879,7 +879,6 @@ end
 
 function fmsFunctions.setDref(fmsO,value)
 	local val=tonumber(fmsO["scratchpad"])
-	print(fmsO.id)
 
 	-----STRATOSPHERE 777----------
 

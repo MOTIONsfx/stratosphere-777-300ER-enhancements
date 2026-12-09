@@ -1,6 +1,6 @@
 # stratosphere-777-FIXES-AND-IMPROVEMENTS
 
-A copy of the Stratosphere Studios 777-300ER with **23 high-confidence Lua bug fixes** and one added **weather radar control page**.
+A copy of the Stratosphere Studios 777-300ER with **27 high-confidence Lua bug fixes** and one added **weather radar control page**.
 
 All changes are in the Lua plugins. After the fixes, all 115 Lua files still parse cleanly. The aircraft's original `README.md` is untouched.
 
@@ -78,6 +78,18 @@ The center CDU checked the right CDU's "not in database" backend flag. L/R are n
 
 **23. Comment typo**
 `independant` -> `independent` in the simconfig comment.
+
+**24. `toDMS` coordinate formatting**
+The old code turned leftovers into seconds and then printed only the first digit of the seconds, which is not the same as tenths of a minute, and it could produce `60` without carrying into degrees. It now computes tenths of a minute directly and carries 60 minutes into the next degree. `prefix` is also local instead of leaking globally.
+
+**25. Debug print in `setDref`**
+`print(fmsO.id)` ran on every value entry. Removed.
+
+**26. EEC demand pump lookup**
+The EEC read `Strato/777/hydraulics/pump/demand/state[0]` and `[1]` as property names. The dataref is a 1-based array, so both reads returned nothing and the EEC thought the pumps were always off. It now uses `globalPropertyiae(..., 1)` and `(..., 2)`, matching the rest of the code.
+
+**27. SASL dataref type mismatches**
+Ten places declared a property with the wrong type: float array reads of integer arrays (hydraulic pressure and pump failures), a `globalPropertyi` read of a float (`autobrake_pos`), and a float-array read of an integer array (`windows_tgt`). Corrected the accessors so the systems read the values they actually create.
 
 ## Added: weather radar control page
 

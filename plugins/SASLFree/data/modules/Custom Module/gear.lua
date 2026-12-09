@@ -67,8 +67,8 @@ gear_ovrd = globalPropertyi("sim/operation/failures/rel_gear_act")
 brake_sys = globalPropertyi("Strato/777/gear/shuttle_valve") --position of the brake shuttle valve
 brake_qty_L = globalPropertyf("Strato/777/gear/qty_brake_L") --overall fluid quantity in left brakes
 brake_qty_R = globalPropertyf("Strato/777/gear/qty_brake_R") --overall fluid quantity in left brakes
-sys_C_press = globalPropertyfae("Strato/777/hydraulics/press", 2)
-sys_R_press = globalPropertyfae("Strato/777/hydraulics/press", 3)
+sys_C_press = globalPropertyiae("Strato/777/hydraulics/press", 2)
+sys_R_press = globalPropertyiae("Strato/777/hydraulics/press", 3)
 c_time = globalPropertyf("Strato/777/time/current")
 gear_load = globalPropertyfae("Strato/777/hydraulics/load", 9)
 altn_gear = globalPropertyi("Strato/777/gear/altn_extnsn")
@@ -361,7 +361,7 @@ end
 function ApplyBrakingWithAntiSkid(tgt_L, tgt_R)
 	local effect_L = 1
 	local load_total = 0
-	local brake_system_press = globalPropertyfae("Strato/777/hydraulics/press", get(brake_sys))
+	local brake_system_press = globalPropertyiae("Strato/777/hydraulics/press", get(brake_sys))
 	if get(brake_acc_in_use) == 1 then
 		brake_system_press = brake_acc
 	end

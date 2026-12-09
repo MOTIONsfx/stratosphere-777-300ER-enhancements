@@ -27,8 +27,8 @@ on_ground = globalPropertyi("sim/flightmodel/failures/onground_any")
 
 --Own datarefs
 --Hydraulics
-demand_c1 = globalProperty("Strato/777/hydraulics/pump/demand/state[0]")
-demand_c2 = globalProperty("Strato/777/hydraulics/pump/demand/state[1]")
+demand_c1 = globalPropertyiae("Strato/777/hydraulics/pump/demand/state", 1)
+demand_c2 = globalPropertyiae("Strato/777/hydraulics/pump/demand/state", 2)
 
 n1_errtotal_eng1 = 0
 n1_errlast_eng1 = 0

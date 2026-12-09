@@ -25,7 +25,7 @@ man_brakes_L = globalPropertyf("Strato/777/gear/manual_braking_L")
 man_brakes_R = globalPropertyf("Strato/777/gear/manual_braking_R")
 gear_lever = globalPropertyi("Strato/777/cockpit/switches/gear_tgt")
 spoiler_handle = globalPropertyf("Strato/777/cockpit/switches/sb_handle")
-sys_C_press = globalPropertyfae("Strato/777/hydraulics/press", 2)
+sys_C_press = globalPropertyiae("Strato/777/hydraulics/press", 2)
 c_time = globalPropertyf("Strato/777/time/current")
 
 --Sim datarefs

@@ -175,19 +175,23 @@ function roundFirst(num)
 	return round(num)
 end
 
-function toDMS(value,isLat) -- multiplies each remaining decimal by 60, the converts to boeing format
+function toDMS(value,isLat) -- decimal degrees -> Boeing format (degrees, minutes, tenths of a minute)
     local absIn = math.abs(value)
 	local intDegrees = math.floor(absIn)
-	local minutes = (absIn-intDegrees)*60
-	local seconds = round((minutes - math.floor(minutes))*60)
-	local prefix=" "
-	--print(value.."d: "..degrees..", m: "..minutes..", s: "..seconds)
+	local totalTenths = round((absIn - intDegrees) * 600) -- 60 minutes * 10 tenths
+	local minutes = math.floor(totalTenths / 10)
+	local tenths = totalTenths - minutes * 10
+	if minutes >= 60 then -- rounding can push 59.96' to 60.00'
+		intDegrees = intDegrees + 1
+		minutes = minutes - 60
+	end
+	local prefix = " "
 	if isLat then
 		prefix = value >= 0 and "N" or "S"
-        return string.format(prefix.."%02d`%02d.%1d", intDegrees, minutes, roundFirst(seconds))
+        return string.format(prefix.."%02d`%02d.%1d", intDegrees, minutes, tenths)
 	else
 		prefix = value >= 0 and "E" or "W"
-        return string.format(prefix.."%03d`%02d.%1d", intDegrees, minutes, roundFirst(seconds))
+        return string.format(prefix.."%03d`%02d.%1d", intDegrees, minutes, tenths)
 	end
 end
 

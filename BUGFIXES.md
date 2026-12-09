@@ -33,6 +33,10 @@ All changes are in the Lua plugins. After the fixes, all 115 Lua files still par
 | 21 | `utils.split` treated the delimiter as a pattern; `utils.pad` errored on over-long strings | `plugins/libs/utils.lua` | Escape delimiter; clamp/truncate pad |
 | 22 | `calc_stab_trim` is never defined but was called unguarded | `.../B777.20.xt.fms/B777.fms.pages.lua` | Added `if calc_stab_trim then ... end` guards |
 | 23 | Comment typo `independant` | `plugins/xtlua_fms/scripts/B777.30.xt.simconfig/B777.30.xt.simconfig.lua` | `independent` |
+| 24 | `toDMS` formatted seconds as the first digit of seconds instead of tenths of a minute, and could print `60` without carrying | `plugins/xtlua_fms/scripts/B777.20.xt.fms/B777.20.xt.fms.lua` | Computes tenths of a minute directly, carries 60' into degrees, and makes `prefix` local |
+| 25 | Debug `print(fmsO.id)` fired on every `setDref` call | `plugins/xtlua_fms/scripts/B777.20.xt.fms/B777.fms.pages.lua` | Removed the print |
+| 26 | EEC read the demand hydraulic pump states with `state[0]` / `state[1]` property names | `plugins/SASLFree/data/modules/Custom Module/eec.lua` | Uses `globalPropertyiae(..., 1)` / `(..., 2)` like the rest of the code |
+| 27 | SASL dataref type mismatches (float array reads of int arrays, int read of a float, float read of an int array) | `eicascheck.lua`, `autobrk.lua`, `gear.lua`, `EICAS/UPPER/eicas.lua` | Corrected `globalProperty*` types at 10 locations |
 
 ---
 

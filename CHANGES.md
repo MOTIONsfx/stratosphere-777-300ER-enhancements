@@ -3,7 +3,7 @@
 A record of every change made to this copy of the Stratosphere Studios 777-300ER.
 The detailed bug explanations are in `BUGFIXES.md`; this file is the master list.
 
-Summary: **2 areas of work** - 23 bug fixes and 1 new feature (weather radar control page).
+Summary: **2 areas of work** - 27 bug fixes and 1 new feature (weather radar control page).
 All edits are Lua source only. No textures, models or `.acf` files were modified.
 
 ---
@@ -44,6 +44,10 @@ All edits are Lua source only. No textures, models or `.acf` files were modified
 | 21 | `plugins/libs/utils.lua` | 61-79 | `utils.split` escapes pattern delimiters; `utils.pad` truncates/clamps instead of negative `string.rep` |
 | 22 | `plugins/xtlua_fms/scripts/B777.20.xt.fms/B777.fms.pages.lua` | 801-805 | Guard the never-defined `calc_stab_trim` calls |
 | 23 | `plugins/xtlua_fms/scripts/B777.30.xt.simconfig/B777.30.xt.simconfig.lua` | 107 | Comment typo `independant` -> `independent` |
+| 24 | `plugins/xtlua_fms/scripts/B777.20.xt.fms/B777.20.xt.fms.lua` | 178-194 | `toDMS` now computes tenths of a minute directly, carries 60' into degrees, and localizes `prefix` |
+| 25 | `plugins/xtlua_fms/scripts/B777.20.xt.fms/B777.fms.pages.lua` | 880-882 | Removed per-call debug `print(fmsO.id)` |
+| 26 | `plugins/SASLFree/data/modules/Custom Module/eec.lua` | 30-31 | Demand pump handles use `globalPropertyiae(..., 1/2)` instead of `state[0]`/`state[1]` |
+| 27 | `plugins/SASLFree/data/modules/Custom Module/{EICASCHECK/eicascheck,autobrk,gear,EICAS/UPPER/eicas}.lua` | various | Fixed 10 SASL dataref type mismatches (`globalPropertyfae`/`i` on int/float mismatched properties) |
 
 ---
 
