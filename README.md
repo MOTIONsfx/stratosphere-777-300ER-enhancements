@@ -4,6 +4,10 @@ A copy of the Stratosphere Studios 777-300ER with **23 high-confidence Lua bug f
 
 All changes are in the Lua plugins. After the fixes, all 115 Lua files still parse cleanly. The aircraft's original `README.md` is untouched.
 
+## License
+
+This project is distributed under the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)** license. See the [LICENSE](LICENSE) file for the full terms.
+
 ## What each fix does
 
 **1. ZFW autofill crash**
