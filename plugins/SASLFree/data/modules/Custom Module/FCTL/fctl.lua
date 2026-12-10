@@ -298,7 +298,7 @@ function UpdateFlapMode()
 		end
 		local sec_inh = 0
 		if (get(sys_C_press) < FLAP_MIN_SYS_C_PRESS_PSI and get(gs_kts) < 40 and 
-			(get(engn_n2, 1) <= 50 or get(engn_n2, 1) <= 50)) then
+			(get(engn_n2, 1) <= 50 or get(engn_n2, 2) <= 50)) then
 			sec_inh = 1
 		end
 		local tgt_dev = math.abs(get(flap_tgt)-avg_pos)
@@ -322,7 +322,7 @@ function UpdateSlatMode()
 		end
 		local sec_inh = 0
 		if (get(sys_C_press) < FLAP_MIN_SYS_C_PRESS_PSI and get(gs_kts) < 40 and 
-			(get(engn_n2, 1) <= 50 or get(engn_n2, 1) <= 50)) then
+			(get(engn_n2, 1) <= 50 or get(engn_n2, 2) <= 50)) then
 			sec_inh = 1
 		end
 		local avg_pos = (get(slat_1)+get(slat_2))/2

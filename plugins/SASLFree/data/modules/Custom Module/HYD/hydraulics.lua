@@ -372,7 +372,7 @@ function UpdateSysLoad()
 end
 
 function UpdateTemperatures(delay)
-	if t1 + delay >= get(c_time) then
+	if t1 + delay <= get(c_time) then
 		local fuel_reqd = 50 --fuel required for sufficient cooling
 		local pumps_on_total = GetTotalPumpsWorking()
 		cooling_tanks = {1, 3, 3, 3}

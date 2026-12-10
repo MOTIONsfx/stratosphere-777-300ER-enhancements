@@ -228,7 +228,10 @@ function UpdateBrakeTemperatures(delay)
 		local R_cooler  = bool2num(1 == GetWindVector())
 		local R_deployed = bool2num(1 == get(mlg_actual_R))
 		--Calculating gain in temperature because of braking here
-		local p1 = 0.527 * 10000 * get(ground_speed) * (get(ground_speed) / get(tas)) * get(on_ground)
+		local p1 = 0
+		if get(tas) > 0 then
+			p1 = 0.527 * 10000 * get(ground_speed) * (get(ground_speed) / get(tas)) * get(on_ground)
+		end
 		local p2 = math.sqrt(1450 * 2020 * 5.28)
 		local L_temp_no_askid = 0
 		local R_temp_no_askid = 0
@@ -412,7 +415,7 @@ function ApplyBrakingWithAntiSkid(tgt_L, tgt_R)
 	set(R_wheel_brake, get(brake_press_R) / 3100)
 	set(brake_qty_R, get(brake_qty_R) + (0.02 * get(brake_press_R) / 3100 - get(brake_qty_R)) * math.abs((get(brake_press_R) - get(brake_system_press)) * 0.1 / 3100))
 	if get(brake_acc_in_use) == 1 then
-		load_total = get(tgt_L) + get(tgt_R)
+		load_total = tgt_L + tgt_R
 	end
 	if get(sys_R_press) > 100 then --Updating load
 		local h_load = globalPropertyfae("Strato/777/gear/brake_load", 2)
@@ -504,7 +507,7 @@ function UpdateGearStrg(r_time)
 			set(main_s_locked, 0)
 			w_tgt = (-1 * Round(get(rudder_pedals), 3) - 0.185) / 0.815 * 14
 		else
-			if math.abs(get(r_w_strg)) < 0.1 and math.abs(get(r_w_strg)) < 0.1 then
+			if math.abs(get(r_w_strg)) < 0.1 and math.abs(get(l_w_strg)) < 0.1 then
 				set(main_s_locked, 1)
 			end
 		end
@@ -647,8 +650,8 @@ function UpdateActuatorPress()
 		elseif get(altn_gear) == 1 then
 			mlg_door_tgt = 1
 		end
-		eag_claw_target[1] = get(sim_eag_R) * mlg_target
-		eag_claw_target[2] = get(sim_eag_L) * mlg_target
+		eag_claw_target[1] = get(sim_eag_L) * mlg_target
+		eag_claw_target[2] = get(sim_eag_R) * mlg_target
 		if AreMlgReady() and eag_claw_adjust then 
 			--setting up eagle claw for target
 			if math.abs(get(custom_eag_L) - eag_claw_target[1]) < 0.08 and 
@@ -681,9 +684,9 @@ function MoveGear()
 	end
 	--Updating nose landing gear retraction speed
 	if actuator_press[1] >= 700 then
-		nose_gear_step = 0.0012 * (actuator_press[2] - 700) / 2100 * -1
+		nose_gear_step = 0.0012 * (actuator_press[1] - 700) / 2100 * -1
 	else
-		nose_gear_step = 0.0013 * (700 - actuator_press[2]) / 700
+		nose_gear_step = 0.0013 * (700 - actuator_press[1]) / 700
 	end
 	--Limiting nose landing gear deployment
 	if get(nw_actual) + nose_gear_step >= 1 then

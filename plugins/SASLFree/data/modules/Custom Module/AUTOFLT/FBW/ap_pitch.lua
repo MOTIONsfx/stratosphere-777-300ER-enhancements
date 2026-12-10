@@ -123,7 +123,7 @@ vert_mode = VERT_MODE_OFF
 
 function getIASCorrection()
     if get(f_time) ~= 0 then
-        local ias_avg_kts = (get(cas_pilot) + get(cas_pilot)) / 2
+        local ias_avg_kts = (get(cas_pilot) + get(cas_copilot)) / 2
         local ias_accel = (ias_avg_kts - ias_last) / get(f_time)
 
         ias_last = ias_avg_kts
@@ -160,7 +160,7 @@ end
 function getAutopilotVSHoldCmd(pitch_cmd_prev, vs_cmd_fpm)
     if get(f_time) ~= 0 then
         local vs_avg_fpm = (get(vs_pilot_fpm) + get(vs_copilot_fpm)) / 2
-        local ias_avg_kts = (get(cas_pilot) + get(cas_pilot)) / 2
+        local ias_avg_kts = (get(cas_pilot) + get(cas_copilot)) / 2
         local avg_pitch_deg = (get(pitch_pilot) + get(pitch_copilot)) / 2
 
 
@@ -196,7 +196,7 @@ end
 
 function getAutopilotFlcCmd(pitch_cmd_prev)
     if get(f_time) ~= 0 then
-        local ias_avg_kts = (get(cas_pilot) + get(cas_pilot)) / 2
+        local ias_avg_kts = (get(cas_pilot) + get(cas_copilot)) / 2
         local vs_avg_fpm = (get(vs_pilot_fpm) + get(vs_copilot_fpm)) / 2
         local avg_pitch_deg = (get(pitch_pilot) + get(pitch_copilot)) / 2
         local curr_gs = get(gs_dref)
@@ -469,7 +469,7 @@ function getAutopilotPitchCmd()
         pitch_cmd_deg = vshold_pitch_deg
         ap_pitch_engaged = false
         vs_last_ft = (get(vs_pilot_fpm) + get(vs_copilot_fpm)) / 2
-        ias_last = (get(cas_pilot) + get(cas_pilot)) / 2
+        ias_last = (get(cas_pilot) + get(cas_copilot)) / 2
     end
     pitch_cmd_deg = getPitchCorrectionAP() + pitch_cmd_deg
     gs_last = get(gs_dref)

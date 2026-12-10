@@ -231,7 +231,7 @@ function sendFLTdata()
     --Sends flight data to PFCs
     if get(fbw_mode) ~= 3 and get(on_ground) == 0 then
         set(pfc_calc, 1)
-        local avg_ra = (get(ra_pilot) + get(ra_pilot)) / 2
+        local avg_ra = (get(ra_pilot) + get(ra_copilot)) / 2
         local avg_alt_baro = (get(altitude_pilot) + get(altitude_stdby) + get(altitude_copilot)) / 3
         local avg_cas = (get(cas_pilot) + get(cas_copilot)) / 2
         local avg_pitch = (get(pitch_pilot) + get(pitch_copilot)) / 2
@@ -271,7 +271,7 @@ end
 
 function SetSpeedbrkHandle(avg_cas, ext_cmd, hyd_sys_C_press, fctl_mode, lmw_past, rmw_past) --this is just some code for the speedbrake handle
     local all_onground = get(nw_onground) == 1 and get(lmw_onground) == 1 and get(rmw_onground) == 1
-    local rev_deployed = (get(L_reverser_deployed) or get(R_reverser_deployed)) == 1
+    local rev_deployed = get(L_reverser_deployed) == 1 or get(R_reverser_deployed) == 1
     local arm_mode_ext_cmd = ext_cmd
     if get(lmw_onground) * get(rmw_onground) == 1 and lmw_past * rmw_past == 0 then
         if get(spoiler_handle) < 0 then
@@ -587,7 +587,7 @@ function UpdateRudderTrim()
     if get(fbw_mode) == 1 and get(ace_fail, 4) == 0 and get(tac_engage) == 1 then
         set(tac_fail, 0)
         local avg_cas = (get(cas_pilot) + get(cas_copilot)) / 2
-        local rev_deployed = (get(L_reverser_deployed) or get(R_reverser_deployed)) == 1
+        local rev_deployed = get(L_reverser_deployed) == 1 or get(R_reverser_deployed) == 1
         local thrust_fac_L = (get(thrust_engn_L) - 16000) / 334000
 		local thrust_fac_R = (get(thrust_engn_R) - 16000) / 334000
         local tac_input = GetRudderTrim(thrust_fac_L, thrust_fac_R, rev_deployed, avg_cas, get(rud_trim_auto))

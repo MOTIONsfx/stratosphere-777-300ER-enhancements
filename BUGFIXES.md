@@ -1,73 +1,105 @@
 # Bug Fixes
 
-Simple list of the bugs fixed in this copy of the Stratosphere Studios 777-300ER.
+Simple list of the bugs fixed in this copy of the **Stratosphere Studios 777-300ER**.
 
-All changes are in the Lua plugins. After the fixes, all 115 Lua files still parse cleanly.
+> **Aircraft by Stratosphere Studios**
+> Original project: https://github.com/Stratosphere-Studios/777-300ER
+>
+> All credit for the aircraft, modelling, textures, systems and original code belongs to
+> Stratosphere Studios and their contributors. This repository only contains independent
+> bug fixes and one small added feature.
+
+All changes are in the Lua plugins. After the fixes, all **115 Lua files** still parse cleanly.
 
 ---
 
 ## Quick list
 
-| # | What was wrong | File | Fixed |
-|---|----------------|------|-------|
-| 1 | Typo `sfmsModules` instead of `fmsModules` caused a crash when the ZFW field was left blank | `plugins/xtlua_fms/scripts/B777.20.xt.fms/B777.fms.pages.lua` | Renamed to `fmsModules` (line 741) |
-| 2 | `fmsModule` was undefined, so 14 "KEY/FUNCTION INOP" paths crashed with a nil index | `plugins/xtlua_fms/scripts/B777.20.xt.fms/B777.fms.pages.lua` | Changed `fmsModules[fmsModule]` to `fmsModules[fmsO.id]` |
-| 3 | Code wrote to `irsSystem[...]` and `B777DR_fmc_notifications[12]`, which do not exist | `plugins/xtlua_fms/scripts/B777.20.xt.fms/B777.fms.pages.lua` | Removed the dead writes |
-| 4 | `findILS` is never defined, so entering an ILS ident crashed | `plugins/xtlua_fms/scripts/B777.20.xt.fms/B777.fms.pages.lua` | Added a nil guard (line 959) |
-| 5 | Radio code used undefined datarefs (`simDR_radio_nav_freq_hz`, etc.) | `plugins/xtlua_fms/scripts/B777.20.xt.fms/B777.fms.pages.lua` | Switched to the real nav/adf datarefs (lines 971-976) |
-| 6 | Several datarefs used by the FMS were never declared | `plugins/xtlua_fms/scripts/B777.20.xt.fms/B777.20.xt.fms.lua` | Added `simDR_nav1OBS`, `nav2OBS`, `adf1Freq`, `adf2Freq`, `efis_wxr` |
-| 7 | EFIS OPTIONS never showed `<SEL>` next to WXR | `plugins/xtlua_fms/scripts/B777.20.xt.fms/activepages/B777.fms.pages.efisctl.lua` | Works now because `simDR_efis_wxr` is declared (fix #6) |
-| 8 | Typo `propportionalOption` meant bottom-pinned popups did not resize correctly | `plugins/SASLFree/data/init/initSubpanelCreator.lua` | Renamed to `proportionalOption` (line 230) |
-| 9 | A developer message was printed every frame | `plugins/xtlua/scripts/B777.15.xt.misc/B777.15.xt.misc.lua` | Removed the `print` from `after_physics()` |
-| 10 | A stray dataref expression with no comma made the DEPARTURES page throw `attempt to call a ... value` | `plugins/xtlua_fms/scripts/B777.20.xt.fms/activepages/B777.fms.pages.departures.lua` | Removed the stray line (was also shifting every row down by one) |
-| 11 | Two EICAS DISPLAY MODES keys were wired to misspelled handlers (`setDisetEicasPagesp`, `ssetEicasPageetDisp`), so L5/R1 called a `nil` function | `plugins/xtlua_fms/scripts/B777.20.xt.fms/activepages/B777.fms.pages.eicasctl.lua` | Corrected both to `setEicasPage` (lines 40-41) |
-| 12 | INIT REF `R6` pointed at `setpage "MAINT"`, but the MAINT page is not loaded, so the next frame indexed a `nil` page | `plugins/xtlua_fms/scripts/B777.20.xt.fms/activepages/B777.fms.pages.initref.lua` | Removed the `R6` binding (label stays, key is now inert) |
-| 13 | Checklist text typos | `plugins/SASLFree/data/modules/Custom Module/EICASCHECK/checklists/checklist.lua` | `DECENT`->`DESCENT`, `breifing`->`briefing`, `EMER EOPT`->`EMER EQPT`, `perfrom`->`perform` |
-| 14 | EFB power button could switch the unit off but never back on (outer `> 1` guard made the "on" branch unreachable) | `plugins/xtlua_fms/scripts/B777.25.xt.efb/B777.25.xt.efb.lua` | Removed the outer guard; power now toggles on from page 0 |
-| 15 | EFB BACK button indexed `pages[page]` without checking it exists (off/AviTab states) | same file | Guard with `pages[B777DR_efb_page]` |
-| 16 | EFB `setDref` assigned a local and never wrote the dataref | same file | Calls the dataref wrapper's `__set` |
-| 17 | FMS notification scan used `return`, aborting the whole CDU loop and skipping EICAS flag resets | `plugins/xtlua_fms/scripts/B777.20.xt.fms/B777.20.xt.fms.lua` | `return` -> `break` |
-| 18 | `toDMS` put 0° on the S/W hemisphere | same file | `value > 0` -> `value >= 0` |
-| 19 | Missing-command error used the undefined global `name` | `plugins/xtlua_fms/init.lua`, `plugins/xtlua/init.lua` | Uses `tostring(self.name)` |
-| 20 | `validate()` checked the right CDU's backend flag for the center CDU | `plugins/xtlua_fms/scripts/B777.20.xt.fms/B777.fms.pages.lua` | Explicit L/R mapping; center CDU skipped |
-| 21 | `utils.split` treated the delimiter as a pattern; `utils.pad` errored on over-long strings | `plugins/libs/utils.lua` | Escape delimiter; clamp/truncate pad |
-| 22 | `calc_stab_trim` is never defined but was called unguarded | `.../B777.20.xt.fms/B777.fms.pages.lua` | Added `if calc_stab_trim then ... end` guards |
-| 23 | Comment typo `independant` | `plugins/xtlua_fms/scripts/B777.30.xt.simconfig/B777.30.xt.simconfig.lua` | `independent` |
-| 24 | `toDMS` formatted seconds as the first digit of seconds instead of tenths of a minute, and could print `60` without carrying | `plugins/xtlua_fms/scripts/B777.20.xt.fms/B777.20.xt.fms.lua` | Computes tenths of a minute directly, carries 60' into degrees, and makes `prefix` local |
-| 25 | Debug `print(fmsO.id)` fired on every `setDref` call | `plugins/xtlua_fms/scripts/B777.20.xt.fms/B777.fms.pages.lua` | Removed the print |
-| 26 | EEC read the demand hydraulic pump states with `state[0]` / `state[1]` property names | `plugins/SASLFree/data/modules/Custom Module/eec.lua` | Uses `globalPropertyiae(..., 1)` / `(..., 2)` like the rest of the code |
-| 27 | SASL dataref type mismatches (float array reads of int arrays, int read of a float, float read of an int array) | `eicascheck.lua`, `autobrk.lua`, `gear.lua`, `EICAS/UPPER/eicas.lua` | Corrected `globalProperty*` types at 10 locations |
+| # | What was wrong | Fixed |
+|---|----------------|-------|
+| 1 | Typo `sfmsModules` instead of `fmsModules` crashed the ZFW field when left blank | Renamed to `fmsModules` |
+| 2 | An undefined variable made 14 "KEY/FUNCTION INOP" paths crash with a nil index | Uses the correct FMS module id |
+| 3 | Code wrote to `irsSystem` and a phantom FMC notification slot that do not exist | Removed the dead writes |
+| 4 | `findILS` is never defined, so entering an ILS ident crashed | Added a nil guard; shows "INVALID ENTRY" |
+| 5 | Radio code used undefined datarefs (`simDR_radio_nav_freq_hz`, etc.) | Switched to the real nav/ADF datarefs |
+| 6 | Several datarefs used by the FMS were never declared | Declared the nav OBS, ADF and EFIS weather datarefs |
+| 7 | EFIS OPTIONS never showed `<SEL>` next to WXR | Works now that the EFIS weather dataref exists |
+| 8 | Typo `propportionalOption` broke bottom-pinned popup resizing | Renamed to `proportionalOption` |
+| 9 | A developer message printed every frame | Removed the `print` |
+| 10 | A stray dataref line on DEPARTURES threw an error and shifted rows down | Removed the stray line |
+| 11 | Two EICAS DISPLAY MODES keys used misspelled handlers, calling a `nil` function | Corrected both handler names |
+| 12 | INIT REF `R6` pointed at the unloaded MAINT page and crashed the next frame | Removed the `R6` binding |
+| 13 | Checklist text typos `DECENT`, `breifing`, `EMER EOPT`, `perfrom` | Corrected to `DESCENT`, `briefing`, `EMER EQPT`, `perform` |
+| 14 | EFB power button could switch off but never back on | Removed the outer guard; power toggles from page 0 |
+| 15 | EFB BACK button indexed a page that might not exist | Guarded the page lookup |
+| 16 | EFB `setDref` assigned a local and never wrote the dataref | Writes through the dataref wrapper |
+| 17 | FMS notification scan used `return`, skipping later CDUs and flag resets | Changed to `break` |
+| 18 | `toDMS` put 0 degrees on the S/W hemisphere | `> 0` -> `>= 0` |
+| 19 | Missing-command error used the undefined global `name` | Uses `tostring(self.name)` |
+| 20 | `validate()` checked the right CDU's flag for the center CDU | Explicit L/R mapping; center CDU skipped |
+| 21 | `utils.split` treated the delimiter as a pattern; `utils.pad` errored on long strings | Escape the delimiter; clamp/truncate pad |
+| 22 | `calc_stab_trim` is never defined but was called unguarded | Added `if calc_stab_trim then ... end` guards |
+| 23 | Comment typo `independant` | Corrected to `independent` |
+| 24 | `toDMS` printed the first digit of seconds instead of tenths of a minute and could print `60` without carrying | Computes tenths directly, carries 60' into degrees, localizes `prefix` |
+| 25 | Debug `print(fmsO.id)` fired on every scratchpad entry | Removed the print |
+| 26 | EEC read demand hydraulic pump states with invalid `state[0]` / `state[1]` names | Uses `globalPropertyiae(..., 1)` / `(..., 2)` |
+| 27 | Ten SASL dataref type mismatches (float array reads of int arrays, int read of a float, and similar) | Corrected the accessor types |
+| 28 | Flap and slat secondary-mode inhibit checked engine 1 N2 twice instead of both engines | Uses both engines' N2 |
+| 29 | Hydraulic temperature update used a flipped comparator, so it ran every frame instead of every 0.5 s | Corrected the comparator |
+| 30 | Brake accumulator load called `get()` on plain numbers | Uses the numeric targets directly |
+| 31 | Nose gear retraction speed read the main gear actuator pressure | Uses the nose gear actuator pressure |
+| 32 | Main-wheel steering lock check read the right steering command twice | Second check uses the left command |
+| 33 | Eagle-claw target angles were assigned with L/R swapped | Corrected the left/right mapping |
+| 34 | Brake-temperature math divided by `tas` with no guard, producing NaN at a standstill | Guarded against zero airspeed |
+| 35 | Trim-speed PID output was added to the pitch command twice in normal mode | Applied once |
+| 36 | Average CAS used the pilot side twice in four autopilot pitch calculations | Uses pilot + copilot |
+| 37 | Pilot heading/track handles pointed at the copilot datarefs in roll logic | Uses the real pilot datarefs |
+| 38 | Average radio altitude used the pilot side twice | Uses pilot + copilot |
+| 39 | Reverser "deployed" test used `or` on 0/1 datarefs (`0` is truthy in Lua), so only the left reverser counted | Compares each side to 1 |
 
 ---
 
 ## What each fix does
 
-**1. ZFW autofill crash**
-When the ZFW field was left blank, the code tried to write to a misspelled variable. Fixed the spelling.
-
-**2. "KEY/FUNCTION INOP" crash**
-Fourteen error messages used an undefined variable name. Each would crash when shown. They now use the correct FMS module id.
-
-**3. Dead IRS code**
-Removed writes to `irsSystem` (never defined) and `B777DR_fmc_notifications` (does not exist). The real IRS position data (`initIRSLat` / `initIRSLon`) is still saved.
-
-**4. ILS entry crash**
-`findILS` has no implementation in this build. Entering an ILS ident now shows "INVALID ENTRY" instead of crashing.
-
-**5. Undefined radio datarefs**
-VOR/CRS/ADF entries used dataref names that were never created. They now use the correct `sim/cockpit/radios/...` datarefs.
-
-**6. Missing dataref declarations**
-Added the missing nav OBS, ADF, and EFIS weather declarations so the pages that use them no longer read nil.
-
-**7. EFIS WXR `<SEL>`**
-The weather line on the EFIS OPTIONS page now shows `<SEL>` when WXR is on (a result of fix #6).
-
-**8. Popup resize typo**
-One branch checked a misspelled variable, so it was always false. Bottom-pinned popups now get the right vertical resize offset.
-
-**9. Log spam**
-Removed a message that printed on every physics frame.
+1. **ZFW autofill crash** - the blank-field path wrote to a misspelled variable; fixed the spelling.
+2. **"KEY/FUNCTION INOP" crash** - fourteen error messages used an undefined name; they now use the correct FMS module id.
+3. **Dead IRS code** - removed writes to variables that were never created. Real IRS position data is still saved.
+4. **ILS entry crash** - `findILS` has no implementation in this build; entering an ident now shows "INVALID ENTRY" instead of crashing.
+5. **Undefined radio datarefs** - VOR/CRS/ADF entries now use the real `sim/cockpit/radios/...` datarefs.
+6. **Missing dataref declarations** - added nav OBS, ADF and EFIS weather declarations so dependent pages no longer read nil.
+7. **EFIS WXR `<SEL>`** - the weather line now shows `<SEL>` when WXR is on (result of fix 6).
+8. **Popup resize typo** - a branch checked a misspelled variable and was always false; corrected.
+9. **Log spam** - removed a message that printed on every physics frame.
+10. **DEPARTURES page error** - a stray dataref expression without a comma threw an error and shifted every row; removed.
+11. **EICAS DISPLAY MODES keys** - two keys called misspelled (nil) handlers; both now call `setEicasPage`.
+12. **INIT REF R6** - pointed at a page that is not loaded; removed the binding so the key is inert.
+13. **Checklist typos** - corrected four misspelled words.
+14. **EFB power** - the "on" branch was unreachable from page 0; the unit now powers back on.
+15. **EFB BACK** - guards against a missing page in off/AviTab states.
+16. **EFB `setDref`** - now writes the dataref instead of a dead local.
+17. **FMS notification loop** - `return` -> `break` so all CDUs are scanned and flags reset.
+18. **`toDMS` hemisphere** - 0 degrees now reports N/E.
+19. **Missing-command error** - no longer references an undefined global.
+20. **`validate()`** - maps left/right explicitly and skips the center CDU.
+21. **`utils` helpers** - escaped the split delimiter and clamped padding.
+22. **`calc_stab_trim`** - calls are guarded because the function does not exist.
+23. **Comment typo** - `independant` -> `independent`.
+24. **`toDMS` tenths** - now prints true tenths of a minute, carries 60 minutes into the next degree, and no longer leaks `prefix` as a global.
+25. **Scratchpad debug print** - removed the per-call print.
+26. **EEC demand pumps** - the dataref is a 1-based array, so `state[0]`/`state[1]` read nothing; corrected the accessors.
+27. **SASL dataref types** - corrected ten accessors so each system reads the type it actually creates.
+28. **Flap/slat inhibit** - the "both engines below 50% N2" check read engine 1 twice; it now checks both engines, so secondary mode engages correctly.
+29. **Hydraulic temperatures** - the update gate was inverted and ran every frame, heating/cooling about thirty times too fast; it now updates every 0.5 s like the pressure model.
+30. **Brake accumulator** - `get()` was being called on numeric brake targets, which does not return a usable value; the load now sums the actual numbers.
+31. **Nose gear speed** - the nose gear stepping formula used the main gear actuator pressure; it now uses the nose gear's own pressure.
+32. **Steering lock** - the lock condition compared the right steering command to itself; it now checks that both left and right are centred.
+33. **Eagle claw** - the left/right target values were swapped relative to every other use of `target[1]`/`target[2]`; corrected.
+34. **Brake temperature NaN** - at zero airspeed the heat formula divided by `tas`; it is now guarded so temperatures stay valid when parked.
+35. **Trim-speed PID** - the output was added twice in the normal (non-override) path; it is now applied once.
+36. **Average CAS** - four autopilot pitch paths averaged the pilot airspeed with itself; they now average pilot and copilot.
+37. **Pilot heading/track** - the pilot handles were mapped to the copilot datarefs, so the heading average used the copilot side twice; corrected.
+38. **Average radio altitude** - the FMS data bus averaged the pilot radio altimeter with itself; now pilot + copilot.
+39. **Reverser detection** - in Lua `0` is truthy, so `get(L) or get(R)` always returned the left value; each side is now compared to 1.
 
 ---
 
@@ -77,22 +109,20 @@ These are known gaps, but they are either dormant code (never loaded) or feature
 
 - `calc_stab_trim` (CG-MAC entry) - the UI binding that would call it is commented out.
 - `packL` / `packR` / `trimL` / `trimR` and `wai` / `eai_l` / `eai_r` - dead handlers that are never called.
-- `acarsSystem` and `posreport.lua` - dormant; their `dofile`s are commented out.
+- `acarsSystem` and `posreport.lua` - dormant; their loads are commented out.
 
 ---
 
 ## Added: weather radar control page
 
-The 777 ND is X-Plane's own EFIS map instrument (`EFIS_map_s_HM ND` in `777.acf`), so
-X-Plane 12.3+ draws weather radar returns on it directly - no plugin rendering needed.
-The aircraft already had radar installed in PlaneMaker (`_radar_installed_pilot/copilot 1`)
-and a working WXR button, but nothing ever selected a radar mode, so on a cold & dark
-start the ND stayed blank.
+The 777 ND is X-Plane's own EFIS map instrument, so X-Plane 12.3+ draws weather radar
+returns on it directly - no plugin rendering needed. The aircraft already had radar
+installed in PlaneMaker and a working WXR button, but nothing ever selected a radar mode,
+so on a cold & dark start the ND stayed blank. The panel is not modelled in 3D, so the
+full control set is on a new CDU page.
 
-The panel itself is not modelled in 3D, so the full control set is on a new CDU page.
-
-**Where:** `INDEX` -> `EFIS OPTIONS` -> `RADAR` (left key 6), or
-`EFIS OPTIONS` bottom-left `<RADAR`.
+**Where:** `INDEX` -> `EFIS OPTIONS` -> `RADAR` (left key 6), or the bottom-left `<RADAR`
+entry on EFIS OPTIONS.
 
 **Keys:**
 
@@ -105,16 +135,10 @@ The panel itself is not modelled in 3D, so the full control set is on a new CDU 
 | L5 / R5 | PWS toggle / multi-scan mode (OFF/AUTO/PATH/ALL/ELEV) |
 | L6 / R6 | Auto-tilt toggle / back to EFIS OPTIONS |
 
-Left and right CDUs control the captain and first officer radars separately.
-Selecting any mode other than `OFF` also switches that side's ND radar display on
-(the title shows `ND:ON`), so a cold & dark start only needs one selection. The EFIS
-**WXR** switch / EFIS OPTIONS `WXR` line still turns the display off and on by itself.
-Radar returns only appear where there is precipitation, so use real weather or add
-storms if the sky is clear.
+Left and right CDUs control the captain and first officer radars separately. Selecting any
+mode other than `OFF` also switches that side's ND radar display on (the title shows `ND:ON`),
+so a cold & dark start only needs one selection. The EFIS **WXR** switch still turns the
+display off and on by itself. Radar returns only appear where there is precipitation.
 
-**Requires:** X-Plane 12.3 or newer. On older versions the page appears but the
-controls do nothing (the radar datarefs/commands do not exist).
-
-**Worth checking in PlaneMaker:** `Standard` -> `Viewpoint` -> `General` -> `Map Panel`
-should be set to `X-Plane` for both pilot and copilot (not `None`/legacy). The `.acf`
-already has independent tilt enabled, which suggests it is set correctly.
+**Requires:** X-Plane 12.3 or newer. On older versions the page appears but the controls do
+nothing (the radar datarefs/commands do not exist).

@@ -1,8 +1,19 @@
 # stratosphere-777-FIXES-AND-IMPROVEMENTS
 
-A copy of the Stratosphere Studios 777-300ER with **27 high-confidence Lua bug fixes** and one added **weather radar control page**.
+A copy of the Stratosphere Studios 777-300ER with **39 high-confidence Lua bug fixes** and one added **weather radar control page**.
 
 All changes are in the Lua plugins. After the fixes, all 115 Lua files still parse cleanly. The aircraft's original `README.md` is untouched.
+
+## Credits
+
+This is a fan-made fix pack, not the original aircraft. **All credit for the aircraft,
+modelling, textures, systems and original code belongs to Stratosphere Studios and their
+contributors.**
+
+- **Stratosphere Studios 777-300ER:** https://github.com/Stratosphere-Studios/777-300ER
+- Licensed under CC BY-NC-SA 4.0 (see below).
+
+If you enjoy the aircraft, please support and star the original project.
 
 ## License
 
@@ -90,6 +101,42 @@ The EEC read `Strato/777/hydraulics/pump/demand/state[0]` and `[1]` as property 
 
 **27. SASL dataref type mismatches**
 Ten places declared a property with the wrong type: float array reads of integer arrays (hydraulic pressure and pump failures), a `globalPropertyi` read of a float (`autobrake_pos`), and a float-array read of an integer array (`windows_tgt`). Corrected the accessors so the systems read the values they actually create.
+
+**28. Flap/slat secondary-mode inhibit**
+The "both engines below 50% N2" check read engine 1 twice instead of engines 1 and 2. It now compares both engines, so the secondary flap/slat mode engages correctly.
+
+**29. Hydraulic temperature update rate**
+The update gate was inverted (`>=` instead of `<=`), so temperatures were recomputed every physics frame instead of every 0.5 s, heating and cooling far too fast. Corrected.
+
+**30. Brake accumulator load**
+The load total called `get()` on plain numeric brake targets, which does not return a usable value. It now sums the numbers directly.
+
+**31. Nose gear retraction speed**
+The nose gear stepping formula used the main gear actuator pressure. It now uses the nose gear's own actuator pressure.
+
+**32. Main-wheel steering lock**
+The lock condition compared the right steering command to itself. It now checks that both the left and right commands are centred.
+
+**33. Eagle-claw target angles**
+The left and right target values were swapped relative to every other use of `target[1]`/`target[2]`. Corrected the mapping so left maps to left and right to right.
+
+**34. Brake temperature divide-by-zero**
+At zero airspeed the heat formula divided by `tas`, producing NaN temperatures while parked. It is now guarded.
+
+**35. Trim-speed PID applied twice**
+In the normal (non-override) pitch path the trim-speed PID output was added to the command twice. It is now applied once.
+
+**36. Average CAS in autopilot pitch**
+Four autopilot pitch paths averaged the pilot airspeed with itself. They now average pilot and copilot, as intended.
+
+**37. Pilot heading/track handles**
+In the roll logic the pilot heading and track handles were mapped to the copilot datarefs, so the average used the copilot side twice. They now point at the real pilot datarefs.
+
+**38. Average radio altitude**
+The FMS data bus averaged the pilot radio altimeter with itself. It now averages pilot and copilot.
+
+**39. Reverser "deployed" detection**
+In Lua `0` is truthy, so `get(L) or get(R)` always returned the left value and the right reverser was ignored. Each side is now compared to 1.
 
 ## Added: weather radar control page
 

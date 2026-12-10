@@ -256,7 +256,6 @@ function UpdatePFCElevatorCommand(pitch_input_last, pitch_last, k_pitch, k_flare
 			if not ap_pitch_is_on then
 				--Calculating the pitch angle
 				trs_pid:update{tgt = round(get(fbw_trim_speed)), curr = avg_cas}
-				fbw_pitch = fbw_pitch + trs_pid.output
 
 				--pitch_ovrd dataref is for testing ONLY!
 
