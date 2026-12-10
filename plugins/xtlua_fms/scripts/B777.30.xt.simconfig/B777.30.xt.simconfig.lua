@@ -76,7 +76,7 @@ function defaultValues()
 		},
 		FMC = {
 			drag_ff = "+0.0/+0.0",
-			unlocked = 0, -- 1 if readme code unlocked, 0 if locked
+			unlocked = 1, -- retained for config compatibility; the aircraft is always unlocked now
 			min_fuel_temp = -37, -- options are -37 (Jet A), -44 (Jet A1), and -60 (Jet B), in addition to other
 			keyboard_input = 0 -- use keyboard for fmc and lower eicas cpdlc input, 0 off 1 on
 			--autoGRWT = 1,
@@ -130,15 +130,7 @@ function baro_sync()
 	end
 end
 
-function readmeCode() -- sets file to boeing for any users used to the old system. will eventually delete that file
-	local file = io.open("Output/777 Readme Code.txt", "r")
-	if file then
-		file:close()
-		file = io.open("Output/777 Readme Code.txt", "w")
-		file:write("Enter this code into the FMS to unlock the flight instruments: \"BOEING\"\nNOTE: the code has moved to the readme itself and this file will soon be removed.")
-		file:close()
-	end
-	--print("created readme code "..B777DR_readme_code)
+function readmeCode() -- kept as a no-op for compatibility with old config files
 end
 
 function setSoundOption(key,value)
@@ -164,6 +156,10 @@ function setSoundOption(key,value)
 end
 
 function getSimConfig(p1, p2)
+    -- The README unlock code has been removed: the aircraft is always unlocked.
+    if p1 == "FMC" and p2 == "unlocked" then
+        return 1
+    end
     if simConfigData[p1] then
 		if simConfigData[p1][p2] then
 			return simConfigData[p1][p2]
@@ -197,15 +193,6 @@ function setLoadedConfigs()
 	B777DR_trs_bug_enabled = getSimConfig("PLANE","trs_bug")
 	B777DR_aoa_enabled = getSimConfig("PLANE","aoa_indicator")
 	B777DR_acf_is_freighter = getSimConfig("PLANE","aircraft_type")
-	if getSimConfig("FMC", "unlocked") == 0 then
-		if jit.os == "Windows" then
-			os.execute("mshta javascript:alert(\"Please read the readme before asking questions. It's located in the 777's folder. To unlock the aircraft, find the unlocking instructions in the readme. Do not close the black console window. Happy flying!\");close();")
-		elseif jit.os == "Linux" then
-			os.execute("notify-send \"Please read the 777 readme before asking questions. It's located in the 777's folder. To unlock the aircraft, find the unlocking instructions in the readme. Do not close the black console window. Happy flying!\"")
-		elseif jit.os == "OSX" then
-			os.execute("osascript -e 'display alert \"Read 777 Readme\" message \"Please read the 777 readme before asking questions. It's located in the 777's folder. To unlock the aircraft, find the unlocking instructions in the readme. Do not close the black console window. Happy flying!\"")
-		end
-	end
 end
 
 function loadSimConfig()

@@ -92,6 +92,10 @@ end
 simConfigData = {}
 
 function getSimConfig(p1, p2)
+   -- The README unlock code has been removed: the aircraft is always unlocked.
+   if p1 == "FMC" and p2 == "unlocked" then
+      return 1
+   end
    if simConfigData[p1] then
       if simConfigData[p1][p2] then
          return simConfigData[p1][p2]

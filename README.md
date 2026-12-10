@@ -1,6 +1,6 @@
 # stratosphere-777-FIXES-AND-IMPROVEMENTS
 
-A copy of the Stratosphere Studios 777-300ER with **42 high-confidence bug fixes** (39 Lua fixes and 3 flight-model data fixes) and one added **weather radar control page**.
+A copy of the Stratosphere Studios 777-300ER with **43 high-confidence bug fixes** (40 Lua fixes and 3 flight-model data fixes) and one added **weather radar control page**.
 
 After the fixes, all 115 Lua files still parse cleanly. The aircraft's original `README.md` is untouched.
 
@@ -146,6 +146,9 @@ The aircraft data used the 777-300 empty weight (353,600 lb). It now uses the 77
 
 **42. EGT limits in the wrong units**
 The aircraft is configured for Celsius EGT, but the green/red limits held Fahrenheit numbers (1750/1790). They are now 954.4 °C and 976.7 °C.
+
+**43. CDU/README unlock code removed**
+The flight instruments and both CDUs used to stay dead until the hidden README page was given the code "BOEING", and on Windows a nag pop-up was spawned while locked. The unlock gate and the `mshta` pop-up are removed, so the aircraft is always unlocked.
 
 ## Added: weather radar control page
 
