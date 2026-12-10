@@ -58,7 +58,7 @@ aircraft flight-model data - no textures or models were modified.
 40. Assigned the supplied 777 airfoils to the matching wing, horizontal-tail and vertical-tail sections; the model was using the generic symmetric NACA 0012 (and NACA 0009 on the nacelle sections) instead.
 41. Corrected the empty weight from the 777-300 value of 353,600 lb to the 777-300ER operating empty weight of 370,000 lb.
 42. Converted the EGT green/red limits from Fahrenheit numbers (1750/1790) to Celsius (954.4/976.7 °C) to match the Celsius EGT configuration.
-43. Removed the CDU/README unlock code. The flight instruments and both CDUs used to stay dead until the hidden README page was given the code "BOEING", and on Windows a nag pop-up was spawned while locked. The aircraft is now always unlocked, the `mshta` pop-up is gone, and the cockpit "READ THE README" overlay and its texture are removed.
+43. Removed the CDU/README unlock code. The flight instruments and both CDUs used to stay dead until the hidden README page was given the code "BOEING", and on Windows a nag pop-up was spawned while locked. The gate, the code-entry handler, the `mshta` pop-up, and the cockpit "READ THE README" overlay and texture are all removed. The CDU now boots straight to the normal IDENT page like a regular 777.
 
 ### Flight-model notes
 

@@ -624,11 +624,6 @@ function fmsStartup()
 	-- load nearby POIs
 	local temp = navAidsJSON
 
-	-- exit readme page
-	find_command("Strato/B777/fms1/ls_key/R6"):once()
-	--find_command("Strato/B777/fms2/ls_key/R6"):once()
-	--find_command("Strato/B777/fms3/ls_key/R6"):once()
-
 	-- Load lastpos
 	print("lastpos file = "..fileLocation)
 	local file = io.open(fileLocation, "r")

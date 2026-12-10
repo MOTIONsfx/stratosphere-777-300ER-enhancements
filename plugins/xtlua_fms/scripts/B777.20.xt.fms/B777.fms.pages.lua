@@ -39,7 +39,6 @@ fmsFunctions={}
 --dofile("activepages/B777.fms.pages.actrte1.lua")
 dofile("activepages/B777.fms.pages.identpage.lua")
 dofile("activepages/B777.fms.pages.eicasctl.lua")
-dofile("activepages/B777.fms.pages.readme.lua")
 dofile("activepages/B777.fms.pages.posinit.lua")
 dofile("activepages/B777.fms.pages.takeoff.lua")
 dofile("activepages/B777.fms.pages.approach.lua")
@@ -1120,7 +1119,7 @@ end
 function fmsFunctions.setpage2(fmsO, value)
 	if value == "FMC" then
 		if fmsO.id ~= "fmsC" then
-			local excludedPages = "EFISCTL152, EFISOPTIONS152, EICASMODES, EICASSYN, README, INDEX, SELWPT"
+			local excludedPages = "EFISCTL152, EFISOPTIONS152, EICASMODES, EICASSYN, INDEX, SELWPT"
 			local idNum = fmsO.id == "fmsL" and 0 or 1
 			if excludedPages:match(fmsModules[fmsO.id]["prevPage"]:sub(1, -3)) then
 				B777DR_cdu_act[idNum] = 1

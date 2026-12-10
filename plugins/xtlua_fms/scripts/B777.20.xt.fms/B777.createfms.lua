@@ -8,9 +8,9 @@
 fms={
   id = "",
   page1=false,
-  prevPage = "README_1",
-  currentPage = "README",
-  targetPage = "README",
+  prevPage = "IDENT_1",
+  currentPage = "IDENT",
+  targetPage = "IDENT",
   targetpgNo = 1,
   scratchpad="",
   notify,
