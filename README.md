@@ -1,4 +1,4 @@
-# stratosphere-777-300ER-enhancements
+# stratosphere-777-300ER-enhancement
 
 A copy of the Stratosphere Studios 777-300ER with **43 high-confidence bug fixes** (40 Lua fixes and 3 flight-model data fixes) and one added **weather radar control page**.
 
