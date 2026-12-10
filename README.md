@@ -148,7 +148,7 @@ The aircraft data used the 777-300 empty weight (353,600 lb). It now uses the 77
 The aircraft is configured for Celsius EGT, but the green/red limits held Fahrenheit numbers (1750/1790). They are now 954.4 °C and 976.7 °C.
 
 **43. CDU/README unlock code removed**
-The flight instruments and both CDUs used to stay dead until the hidden README page was given the code "BOEING", and on Windows a nag pop-up was spawned while locked. The unlock gate and the `mshta` pop-up are removed, so the aircraft is always unlocked.
+The flight instruments and both CDUs used to stay dead until the hidden README page was given the code "BOEING", and on Windows a nag pop-up was spawned while locked. The unlock gate and the `mshta` pop-up are removed, so the aircraft is always unlocked. The cockpit "READ THE README" overlay and its texture are removed too.
 
 ## Added: weather radar control page
 

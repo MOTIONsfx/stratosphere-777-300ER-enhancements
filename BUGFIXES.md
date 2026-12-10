@@ -59,7 +59,7 @@ The Lua fixes are in the plugins; the flight-model corrections are in the aircra
 | 40 | Wing and tail used generic symmetric NACA airfoils; the supplied 777 airfoils were not referenced | Assigned the correct wing, horizontal-tail and vertical-tail airfoils |
 | 41 | Empty weight was the 777-300's 353,600 lb instead of the 777-300ER's 370,000 lb | Corrected the empty weight |
 | 42 | EGT green/red limits were Fahrenheit values (1750/1790) on a Celsius-configured EGT system | Converted to 954.4/976.7 °C |
-| 43 | Both CDUs stayed locked until the hidden README page received the code "BOEING", and Windows spawned an `mshta` nag pop-up while locked | Removed the unlock gate; the aircraft is always unlocked |
+| 43 | Both CDUs stayed locked until the hidden README page received the code "BOEING", and Windows spawned an `mshta` nag pop-up while locked | Removed the unlock gate and the cockpit README overlay; the aircraft is always unlocked |
 
 ---
 
@@ -107,7 +107,7 @@ The Lua fixes are in the plugins; the flight-model corrections are in the aircra
 40. **Airfoils** - the wing, horizontal tail and vertical tail were using the generic symmetric NACA 0012 (the nacelle sections used NACA 0009), so the model had no wing camber and the realistic 777 airfoils shipped with the aircraft were never used. The supplied root/mid1/mid2/tip, horizontal-tail and vertical-tail airfoils are now assigned to the matching sections.
 41. **Empty weight** - the aircraft data carried the 777-300 empty weight of 353,600 lb. The 777-300ER operating empty weight of 370,000 lb is now used.
 42. **EGT limits** - the aircraft is configured for Celsius EGT, but the green/red limits were stored as Fahrenheit numbers (1750/1790). They are now 954.4 °C and 976.7 °C.
-43. **CDU unlock code** - the flight instruments/CDUs were gated behind a hidden README page that had to be given the code "BOEING" before any CDU key worked, and on Windows a nag pop-up was spawned while locked. The gate and the pop-up are removed, so the aircraft is always unlocked.
+43. **CDU unlock code** - the flight instruments/CDUs were gated behind a hidden README page that had to be given the code "BOEING" before any CDU key worked, and on Windows a nag pop-up was spawned while locked. The gate and the pop-up are removed, so the aircraft is always unlocked. The cockpit "READ THE README" overlay and its texture are removed as well.
 
 ---
 
