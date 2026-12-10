@@ -115,7 +115,7 @@ needs one selection.
 
 ## Verification
 
-- All **115 Lua files** parse cleanly with `luaparser`.
+- All **114 Lua files** parse cleanly with `luaparser`.
 - The weather radar page was exercised under a real Lua interpreter with stubs:
   - every render is 13 lines x 24 characters;
   - all 12 key actions issue the correct X-Plane commands for both sides;

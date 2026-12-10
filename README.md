@@ -1,8 +1,8 @@
-# stratosphere-777-FIXES-AND-IMPROVEMENTS
+# stratosphere-777-300ER-enhancements
 
 A copy of the Stratosphere Studios 777-300ER with **43 high-confidence bug fixes** (40 Lua fixes and 3 flight-model data fixes) and one added **weather radar control page**.
 
-After the fixes, all 115 Lua files still parse cleanly. The aircraft's original `README.md` is untouched.
+After the fixes, all 114 Lua files still parse cleanly. The aircraft's original `README.md` is untouched.
 
 ## Credits
 

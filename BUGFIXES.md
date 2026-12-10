@@ -9,7 +9,7 @@ Simple list of the bugs fixed in this copy of the **Stratosphere Studios 777-300
 > Stratosphere Studios and their contributors. This repository only contains independent
 > bug fixes and one small added feature.
 
-The Lua fixes are in the plugins; the flight-model corrections are in the aircraft data file. After the Lua fixes, all **115 Lua files** still parse cleanly.
+The Lua fixes are in the plugins; the flight-model corrections are in the aircraft data file. After the Lua fixes, all **114 Lua files** still parse cleanly.
 
 ---
 
