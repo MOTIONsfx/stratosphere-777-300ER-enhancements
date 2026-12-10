@@ -130,9 +130,6 @@ function baro_sync()
 	end
 end
 
-function readmeCode() -- kept as a no-op for compatibility with old config files
-end
-
 function setSoundOption(key,value)
 	if key == "paOption" then B777DR_SNDoptions[2] = value end
 	if key == "musicOption" then B777DR_SNDoptions[3] = value end
@@ -196,7 +193,6 @@ function setLoadedConfigs()
 end
 
 function loadSimConfig()
-	readmeCode()
 	--os.remove("Output/preferences/Strato_777_config.dat") -- remove .dat version (switched to .json)
 	--print("File = "..fileLocation)
 	local file = io.open(fileLocation, "r")

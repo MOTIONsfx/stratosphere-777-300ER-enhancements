@@ -306,23 +306,6 @@ function fmsFunctions.setdata(fmsO,value)
 		return
 	end
 
-	if value == "readmeCode" then
-		if getSimConfig("FMC", "unlocked") == 0 then
-			setFMSData("readmeCodeInput", fmsO["scratchpad"])
-			if fmsO["scratchpad"] == "BOEING" then
-				--fmsModules[fmsO.id].dispMSG = {} -- reset messages from previous attempts
-				fmsModules[fmsO.id]:notify("advs", "UNLOCKED")
-				fmsO["scratchpad"] = ""
-				setSimConfig("FMC", "unlocked", 1)
-			else
-				fmsModules[fmsO.id]:notify("advs", "INCORRECT CODE")
-			end
-		else
-			fmsModules[fmsO.id]:notify("advs", "ALREADY UNLOCKED")
-		end
-		return
-	end
-
 	if value == "depIcao" then
 		local input = fmsO["scratchpad"]
 		local id = fmsO.id == "fmsL" and 1 or 2
@@ -1185,11 +1168,7 @@ function fmsFunctions.setpage2(fmsO, value)
 	end
 
 	if value == "MENU" then
-		if getSimConfig("FMC", "unlocked") == 1 then
-			fmsFunctions["setpage"](fmsO,"INDEX")
-		else
-			fmsModules[fmsO.id]:notify("alert", "CDU LOCKED")
-		end
+		fmsFunctions["setpage"](fmsO,"INDEX")
 	end
 end
 
