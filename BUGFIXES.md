@@ -9,7 +9,7 @@ Simple list of the bugs fixed in this copy of the **Stratosphere Studios 777-300
 > Stratosphere Studios and their contributors. This repository only contains independent
 > bug fixes and one small added feature.
 
-All changes are in the Lua plugins. After the fixes, all **115 Lua files** still parse cleanly.
+The Lua fixes are in the plugins; the flight-model corrections are in the aircraft data file. After the Lua fixes, all **115 Lua files** still parse cleanly.
 
 ---
 
@@ -56,6 +56,9 @@ All changes are in the Lua plugins. After the fixes, all **115 Lua files** still
 | 37 | Pilot heading/track handles pointed at the copilot datarefs in roll logic | Uses the real pilot datarefs |
 | 38 | Average radio altitude used the pilot side twice | Uses pilot + copilot |
 | 39 | Reverser "deployed" test used `or` on 0/1 datarefs (`0` is truthy in Lua), so only the left reverser counted | Compares each side to 1 |
+| 40 | Wing and tail used generic symmetric NACA airfoils; the supplied 777 airfoils were not referenced | Assigned the correct wing, horizontal-tail and vertical-tail airfoils |
+| 41 | Empty weight was the 777-300's 353,600 lb instead of the 777-300ER's 370,000 lb | Corrected the empty weight |
+| 42 | EGT green/red limits were Fahrenheit values (1750/1790) on a Celsius-configured EGT system | Converted to 954.4/976.7 °C |
 
 ---
 
@@ -100,6 +103,9 @@ All changes are in the Lua plugins. After the fixes, all **115 Lua files** still
 37. **Pilot heading/track** - the pilot handles were mapped to the copilot datarefs, so the heading average used the copilot side twice; corrected.
 38. **Average radio altitude** - the FMS data bus averaged the pilot radio altimeter with itself; now pilot + copilot.
 39. **Reverser detection** - in Lua `0` is truthy, so `get(L) or get(R)` always returned the left value; each side is now compared to 1.
+40. **Airfoils** - the wing, horizontal tail and vertical tail were using the generic symmetric NACA 0012 (the nacelle sections used NACA 0009), so the model had no wing camber and the realistic 777 airfoils shipped with the aircraft were never used. The supplied root/mid1/mid2/tip, horizontal-tail and vertical-tail airfoils are now assigned to the matching sections.
+41. **Empty weight** - the aircraft data carried the 777-300 empty weight of 353,600 lb. The 777-300ER operating empty weight of 370,000 lb is now used.
+42. **EGT limits** - the aircraft is configured for Celsius EGT, but the green/red limits were stored as Fahrenheit numbers (1750/1790). They are now 954.4 °C and 976.7 °C.
 
 ---
 
@@ -110,6 +116,7 @@ These are known gaps, but they are either dormant code (never loaded) or feature
 - `calc_stab_trim` (CG-MAC entry) - the UI binding that would call it is commented out.
 - `packL` / `packR` / `trimL` / `trimR` and `wai` / `eai_l` / `eai_r` - dead handlers that are never called.
 - `acarsSystem` and `posreport.lua` - dormant; their loads are commented out.
+- Control-surface travel and the FBW thrust normalisation - these are tuning values with no single correct figure, so they were left as authored and need an in-sim pass.
 
 ---
 

@@ -10706,9 +10706,9 @@ P _strut_t1 0.128906250
 P _strut_t2 0.252929688
 P _wing/0/_Croot 43.110000610
 P _wing/0/_Ctip 27.200000763
-P _wing/0/_afl_file_1 NACA 0012 (symmetrical).afl
-P _wing/0/_afl_file_2 NACA 0012 (symmetrical).afl
-P _wing/0/_afl_file_3 NACA 0012 (symmetrical).afl
+P _wing/0/_afl_file_1 root.afl
+P _wing/0/_afl_file_2 root.afl
+P _wing/0/_afl_file_3 root.afl
 P _wing/0/_ailn1/0 0
 P _wing/0/_ailn1/1 0
 P _wing/0/_ailn1/2 0
@@ -12509,9 +12509,9 @@ P _wing/0/_yawbr/count 10
 P _wing/0/_yawbr_hyd0123 0
 P _wing/1/_Croot 43.110000610
 P _wing/1/_Ctip 27.200000763
-P _wing/1/_afl_file_1 NACA 0012 (symmetrical).afl
-P _wing/1/_afl_file_2 NACA 0012 (symmetrical).afl
-P _wing/1/_afl_file_3 NACA 0012 (symmetrical).afl
+P _wing/1/_afl_file_1 root.afl
+P _wing/1/_afl_file_2 root.afl
+P _wing/1/_afl_file_3 root.afl
 P _wing/1/_ailn1/0 0
 P _wing/1/_ailn1/1 0
 P _wing/1/_ailn1/2 0
@@ -14312,9 +14312,9 @@ P _wing/1/_yawbr/count 10
 P _wing/1/_yawbr_hyd0123 0
 P _wing/11/_Croot 29.350000381
 P _wing/11/_Ctip 8.810000420
-P _wing/11/_afl_file_1 NACA 0012 (symmetrical).afl
-P _wing/11/_afl_file_2 NACA 0012 (symmetrical).afl
-P _wing/11/_afl_file_3 NACA 0012 (symmetrical).afl
+P _wing/11/_afl_file_1 vstab.afl
+P _wing/11/_afl_file_2 vstab.afl
+P _wing/11/_afl_file_3 vstab.afl
 P _wing/11/_ailn1/0 0
 P _wing/11/_ailn1/1 0
 P _wing/11/_ailn1/2 0
@@ -16115,9 +16115,9 @@ P _wing/11/_yawbr/count 10
 P _wing/11/_yawbr_hyd0123 0
 P _wing/2/_Croot 27.200000763
 P _wing/2/_Ctip 13.390000343
-P _wing/2/_afl_file_1 NACA 0012 (symmetrical).afl
-P _wing/2/_afl_file_2 NACA 0012 (symmetrical).afl
-P _wing/2/_afl_file_3 NACA 0012 (symmetrical).afl
+P _wing/2/_afl_file_1 mid1.afl
+P _wing/2/_afl_file_2 mid1.afl
+P _wing/2/_afl_file_3 mid1.afl
 P _wing/2/_ailn1/0 0
 P _wing/2/_ailn1/1 0
 P _wing/2/_ailn1/2 0
@@ -17918,9 +17918,9 @@ P _wing/2/_yawbr/count 10
 P _wing/2/_yawbr_hyd0123 0
 P _wing/3/_Croot 27.200000763
 P _wing/3/_Ctip 13.390000343
-P _wing/3/_afl_file_1 NACA 0012 (symmetrical).afl
-P _wing/3/_afl_file_2 NACA 0012 (symmetrical).afl
-P _wing/3/_afl_file_3 NACA 0012 (symmetrical).afl
+P _wing/3/_afl_file_1 mid1.afl
+P _wing/3/_afl_file_2 mid1.afl
+P _wing/3/_afl_file_3 mid1.afl
 P _wing/3/_ailn1/0 0
 P _wing/3/_ailn1/1 0
 P _wing/3/_ailn1/2 0
@@ -23327,9 +23327,9 @@ P _wing/33/_yawbr/count 10
 P _wing/33/_yawbr_hyd0123 0
 P _wing/4/_Croot 13.390000343
 P _wing/4/_Ctip 6.989999771
-P _wing/4/_afl_file_1 NACA 0012 (symmetrical).afl
-P _wing/4/_afl_file_2 NACA 0012 (symmetrical).afl
-P _wing/4/_afl_file_3 NACA 0012 (symmetrical).afl
+P _wing/4/_afl_file_1 mid2.afl
+P _wing/4/_afl_file_2 mid2.afl
+P _wing/4/_afl_file_3 mid2.afl
 P _wing/4/_ailn1/0 0
 P _wing/4/_ailn1/1 0
 P _wing/4/_ailn1/2 0
@@ -25130,9 +25130,9 @@ P _wing/4/_yawbr/count 10
 P _wing/4/_yawbr_hyd0123 0
 P _wing/5/_Croot 13.390000343
 P _wing/5/_Ctip 6.989999771
-P _wing/5/_afl_file_1 NACA 0012 (symmetrical).afl
-P _wing/5/_afl_file_2 NACA 0012 (symmetrical).afl
-P _wing/5/_afl_file_3 NACA 0012 (symmetrical).afl
+P _wing/5/_afl_file_1 mid2.afl
+P _wing/5/_afl_file_2 mid2.afl
+P _wing/5/_afl_file_3 mid2.afl
 P _wing/5/_ailn1/0 0
 P _wing/5/_ailn1/1 0
 P _wing/5/_ailn1/2 0
@@ -26933,9 +26933,9 @@ P _wing/5/_yawbr/count 10
 P _wing/5/_yawbr_hyd0123 0
 P _wing/6/_Croot 6.989999771
 P _wing/6/_Ctip 2.299999952
-P _wing/6/_afl_file_1 NACA 0012 (symmetrical).afl
-P _wing/6/_afl_file_2 NACA 0012 (symmetrical).afl
-P _wing/6/_afl_file_3 NACA 0012 (symmetrical).afl
+P _wing/6/_afl_file_1 tip.afl
+P _wing/6/_afl_file_2 tip.afl
+P _wing/6/_afl_file_3 tip.afl
 P _wing/6/_ailn1/0 0
 P _wing/6/_ailn1/1 0
 P _wing/6/_ailn1/2 0
@@ -28736,9 +28736,9 @@ P _wing/6/_yawbr/count 10
 P _wing/6/_yawbr_hyd0123 0
 P _wing/7/_Croot 6.989999771
 P _wing/7/_Ctip 2.299999952
-P _wing/7/_afl_file_1 NACA 0012 (symmetrical).afl
-P _wing/7/_afl_file_2 NACA 0012 (symmetrical).afl
-P _wing/7/_afl_file_3 NACA 0012 (symmetrical).afl
+P _wing/7/_afl_file_1 tip.afl
+P _wing/7/_afl_file_2 tip.afl
+P _wing/7/_afl_file_3 tip.afl
 P _wing/7/_ailn1/0 0
 P _wing/7/_ailn1/1 0
 P _wing/7/_ailn1/2 0
@@ -30539,9 +30539,9 @@ P _wing/7/_yawbr/count 10
 P _wing/7/_yawbr_hyd0123 0
 P _wing/8/_Croot 23.489999771
 P _wing/8/_Ctip 7.909999847
-P _wing/8/_afl_file_1 NACA 0012 (symmetrical).afl
-P _wing/8/_afl_file_2 NACA 0012 (symmetrical).afl
-P _wing/8/_afl_file_3 NACA 0012 (symmetrical).afl
+P _wing/8/_afl_file_1 hstabroot.afl
+P _wing/8/_afl_file_2 hstabroot.afl
+P _wing/8/_afl_file_3 hstabtip.afl
 P _wing/8/_ailn1/0 0
 P _wing/8/_ailn1/1 0
 P _wing/8/_ailn1/2 0
@@ -32342,9 +32342,9 @@ P _wing/8/_yawbr/count 10
 P _wing/8/_yawbr_hyd0123 0
 P _wing/9/_Croot 23.489999771
 P _wing/9/_Ctip 7.909999847
-P _wing/9/_afl_file_1 NACA 0012 (symmetrical).afl
-P _wing/9/_afl_file_2 NACA 0012 (symmetrical).afl
-P _wing/9/_afl_file_3 NACA 0012 (symmetrical).afl
+P _wing/9/_afl_file_1 hstabroot.afl
+P _wing/9/_afl_file_2 hstabroot.afl
+P _wing/9/_afl_file_3 hstabtip.afl
 P _wing/9/_ailn1/0 0
 P _wing/9/_ailn1/1 0
 P _wing/9/_ailn1/2 0
@@ -36607,7 +36607,7 @@ P acf/_govnr_dot 0.010000000
 P acf/_gps_has_429_output0 1
 P acf/_gps_has_429_output1 1
 P acf/_green_hi_CHT 280.000000000
-P acf/_green_hi_EGT 1750.000000000
+P acf/_green_hi_EGT 954.400000000
 P acf/_green_hi_EPR 4.000000000
 P acf/_green_hi_FF 9999.000000000
 P acf/_green_hi_ITT 544.000000000
@@ -36852,7 +36852,7 @@ P acf/_lock_n2 20.000000000
 P acf/_lock_with_elev_EQ 0
 P acf/_m_displaced 0.000000000
 P acf/_m_displaced_Y 0.000000000
-P acf/_m_empty 3.536E5
+P acf/_m_empty 3.700E5
 P acf/_m_fuel_max_tot 3.207726E5
 P acf/_m_fuel_xfer_start 61.200000763
 P acf/_m_fuel_xfer_stop 1.000000000
@@ -37025,7 +37025,7 @@ P acf/_radiator_frontal_area 0.000000000
 P acf/_radiator_in_propwash 0
 P acf/_radio_alt_callout_advance 80.000000000
 P acf/_red_hi_CHT 350.000000000
-P acf/_red_hi_EGT 1790.000000000
+P acf/_red_hi_EGT 976.700000000
 P acf/_red_hi_EPR 4.199999809
 P acf/_red_hi_FF 9999.000000000
 P acf/_red_hi_ITT 1416.000000000

@@ -1,8 +1,8 @@
 # stratosphere-777-FIXES-AND-IMPROVEMENTS
 
-A copy of the Stratosphere Studios 777-300ER with **39 high-confidence Lua bug fixes** and one added **weather radar control page**.
+A copy of the Stratosphere Studios 777-300ER with **42 high-confidence bug fixes** (39 Lua fixes and 3 flight-model data fixes) and one added **weather radar control page**.
 
-All changes are in the Lua plugins. After the fixes, all 115 Lua files still parse cleanly. The aircraft's original `README.md` is untouched.
+After the fixes, all 115 Lua files still parse cleanly. The aircraft's original `README.md` is untouched.
 
 ## Credits
 
@@ -138,6 +138,15 @@ The FMS data bus averaged the pilot radio altimeter with itself. It now averages
 **39. Reverser "deployed" detection**
 In Lua `0` is truthy, so `get(L) or get(R)` always returned the left value and the right reverser was ignored. Each side is now compared to 1.
 
+**40. Wing and tail airfoils**
+Every lifting surface used the generic symmetric NACA 0012 (the nacelle sections used NACA 0009), so the model had no wing camber and the 777 airfoils shipped with the aircraft were never referenced. The supplied root/mid1/mid2/tip, horizontal-tail and vertical-tail airfoils are now assigned to the matching sections.
+
+**41. Empty weight**
+The aircraft data used the 777-300 empty weight (353,600 lb). It now uses the 777-300ER operating empty weight (370,000 lb).
+
+**42. EGT limits in the wrong units**
+The aircraft is configured for Celsius EGT, but the green/red limits held Fahrenheit numbers (1750/1790). They are now 954.4 °C and 976.7 °C.
+
 ## Added: weather radar control page
 
 The 777 ND is X-Plane's own EFIS map instrument (`EFIS_map_s_HM ND` in `777.acf`), so X-Plane 12.3+ draws weather radar returns on it directly. The aircraft already had radar installed in PlaneMaker and a working WXR button, but nothing ever selected a radar mode, so on a cold & dark start the ND stayed blank.
@@ -158,6 +167,20 @@ The panel itself is not modelled in 3D, so the full control set lives on a new C
 Left and right CDUs control the captain and first officer radars separately. Selecting any mode other than `OFF` also switches that side's ND radar display on (the title shows `ND:ON`). The EFIS **WXR** switch / EFIS OPTIONS `WXR` line still turns the display off and on by itself.
 
 **Requires:** X-Plane 12.3 or newer. On older versions the page appears but the controls do nothing.
+
+## Flight-model notes
+
+The airfoil, empty-weight and EGT corrections are clear data errors. Other flight-model values
+(control-surface travel and the FBW thrust normalisation) were left as authored because they
+are tuning values with no single correct figure. The fuel system was verified: three tanks
+(left/centre/right) with a total capacity of 320,773 lb, matching the real 777-300ER maximum
+fuel load.
+
+In-sim checks still needed:
+
+1. The aircraft trims, rotates and cruises sensibly with the new wing and tail airfoils (watch stall speed and cruise AoA).
+2. Weight & Balance reports about 370,000 lb empty and 320,770 lb of fuel at full load.
+3. The EGT amber/red arcs start near 954/977 °C rather than 1750/1790.
 
 ## Known gaps left alone
 

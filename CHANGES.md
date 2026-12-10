@@ -9,8 +9,8 @@ A record of the fixes and improvements made to this copy of the **Stratosphere S
 > Stratosphere Studios and their contributors. This repository only contains independent
 > bug fixes and one small added feature.
 
-Summary: **39 bug fixes and 1 new feature** (weather radar control page). Lua source only -
-no textures, models or `.acf` files were modified.
+Summary: **42 bug fixes and 1 new feature** (weather radar control page). Lua source and
+aircraft flight-model data - no textures or models were modified.
 
 ---
 
@@ -55,6 +55,16 @@ no textures, models or `.acf` files were modified.
 37. Fixed the pilot heading/track handles pointing at the copilot datarefs in roll logic.
 38. Fixed the average radio altitude using the pilot side twice.
 39. Fixed the reverser "deployed" test treating the first (0/1) value as a boolean (`0` is truthy in Lua), so only the left reverser counted.
+40. Assigned the supplied 777 airfoils to the matching wing, horizontal-tail and vertical-tail sections; the model was using the generic symmetric NACA 0012 (and NACA 0009 on the nacelle sections) instead.
+41. Corrected the empty weight from the 777-300 value of 353,600 lb to the 777-300ER operating empty weight of 370,000 lb.
+42. Converted the EGT green/red limits from Fahrenheit numbers (1750/1790) to Celsius (954.4/976.7 °C) to match the Celsius EGT configuration.
+
+### Flight-model notes
+
+The three items above are clear data errors. Other flight-model values (control-surface travel
+and the FBW thrust normalisation) were left as authored because they are tuning values and
+need an in-sim check. The fuel system was verified: three tanks (left/centre/right) with a
+total capacity of 320,773 lb, which matches the real 777-300ER maximum fuel load.
 
 ---
 
@@ -120,6 +130,9 @@ X-Plane cannot be launched here, so these remain to be verified on a real instal
 2. Cycle `MODE` to `WX+T`; the ND should show the radar sweep (`ND:ON`).
 3. Load weather with precipitation; clear air correctly shows nothing.
 4. Confirm the EFIS `WXR` button still turns the display off and on.
+5. Load the aircraft and check that it trims, rotates and cruises sensibly with the new wing and tail airfoils (stall speed and cruise AoA are the main things to watch).
+6. Check that Weight & Balance reports about 370,000 lb empty and 320,770 lb of fuel at full load.
+7. Check that the EGT amber/red arcs start near 954/977 °C rather than 1750/1790.
 
 ---
 
