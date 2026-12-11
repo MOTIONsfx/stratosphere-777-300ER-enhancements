@@ -10706,9 +10706,9 @@ P _strut_t1 0.128906250
 P _strut_t2 0.252929688
 P _wing/0/_Croot 43.110000610
 P _wing/0/_Ctip 27.200002670
-P _wing/0/_afl_file_1 root.afl
-P _wing/0/_afl_file_2 root.afl
-P _wing/0/_afl_file_3 root.afl
+P _wing/0/_afl_file_1 mid1.afl
+P _wing/0/_afl_file_2 mid1.afl
+P _wing/0/_afl_file_3 mid1.afl
 P _wing/0/_ailn1/0 0
 P _wing/0/_ailn1/1 0
 P _wing/0/_ailn1/2 0
@@ -12509,9 +12509,9 @@ P _wing/0/_yawbr/count 10
 P _wing/0/_yawbr_hyd0123 0
 P _wing/1/_Croot 43.110000610
 P _wing/1/_Ctip 27.200002670
-P _wing/1/_afl_file_1 root.afl
-P _wing/1/_afl_file_2 root.afl
-P _wing/1/_afl_file_3 root.afl
+P _wing/1/_afl_file_1 mid1.afl
+P _wing/1/_afl_file_2 mid1.afl
+P _wing/1/_afl_file_3 mid1.afl
 P _wing/1/_ailn1/0 0
 P _wing/1/_ailn1/1 0
 P _wing/1/_ailn1/2 0
@@ -17791,9 +17791,9 @@ P _wing/2/_part_specs_invis 1
 P _wing/2/_part_specs_rmod 1
 P _wing/2/_part_tex 0
 P _wing/2/_part_the 0.000000000
-P _wing/2/_part_x -35.009998322
-P _wing/2/_part_y -0.300000012
-P _wing/2/_part_z 96.260002136
+P _wing/2/_part_x -35.158649445
+P _wing/2/_part_y -0.299116850
+P _wing/2/_part_z 96.264503479
 P _wing/2/_plan_ellipse_frac 0.000000000
 P _wing/2/_r_dim 14
 P _wing/2/_retract_max 0.000000000
@@ -19594,9 +19594,9 @@ P _wing/3/_part_specs_invis 1
 P _wing/3/_part_specs_rmod 1
 P _wing/3/_part_tex 0
 P _wing/3/_part_the 0.000000000
-P _wing/3/_part_x 35.009998322
-P _wing/3/_part_y -0.300000012
-P _wing/3/_part_z 96.260002136
+P _wing/3/_part_x 35.158649445
+P _wing/3/_part_y -0.299116850
+P _wing/3/_part_z 96.264503479
 P _wing/3/_plan_ellipse_frac 0.000000000
 P _wing/3/_r_dim 14
 P _wing/3/_retract_max 0.000000000
@@ -23327,9 +23327,9 @@ P _wing/33/_yawbr/count 10
 P _wing/33/_yawbr_hyd0123 0
 P _wing/4/_Croot 13.390000343
 P _wing/4/_Ctip 6.990000248
-P _wing/4/_afl_file_1 mid2.afl
-P _wing/4/_afl_file_2 mid2.afl
-P _wing/4/_afl_file_3 mid2.afl
+P _wing/4/_afl_file_1 mid1.afl
+P _wing/4/_afl_file_2 mid1.afl
+P _wing/4/_afl_file_3 mid1.afl
 P _wing/4/_ailn1/0 0
 P _wing/4/_ailn1/1 0
 P _wing/4/_ailn1/2 0
@@ -23392,7 +23392,7 @@ P _wing/4/_chord_for_RIB/5 9.390000343
 P _wing/4/_chord_for_RIB/6 8.590000153
 P _wing/4/_chord_for_RIB/7 7.790000439
 P _wing/4/_chord_for_RIB/8 6.990000248
-P _wing/4/_chord_for_RIB/9 0.000000000
+P _wing/4/_chord_for_RIB/9 6.990000248
 P _wing/4/_chord_for_RIB/count 11
 P _wing/4/_dihed_design 6.199999809
 P _wing/4/_dihed_full_up 0.000000000
@@ -25130,9 +25130,9 @@ P _wing/4/_yawbr/count 10
 P _wing/4/_yawbr_hyd0123 0
 P _wing/5/_Croot 13.390000343
 P _wing/5/_Ctip 6.990000248
-P _wing/5/_afl_file_1 mid2.afl
-P _wing/5/_afl_file_2 mid2.afl
-P _wing/5/_afl_file_3 mid2.afl
+P _wing/5/_afl_file_1 mid1.afl
+P _wing/5/_afl_file_2 mid1.afl
+P _wing/5/_afl_file_3 mid1.afl
 P _wing/5/_ailn1/0 0
 P _wing/5/_ailn1/1 0
 P _wing/5/_ailn1/2 0
@@ -25195,7 +25195,7 @@ P _wing/5/_chord_for_RIB/5 9.390000343
 P _wing/5/_chord_for_RIB/6 8.590000153
 P _wing/5/_chord_for_RIB/7 7.790000439
 P _wing/5/_chord_for_RIB/8 6.990000248
-P _wing/5/_chord_for_RIB/9 0.000000000
+P _wing/5/_chord_for_RIB/9 6.990000248
 P _wing/5/_chord_for_RIB/count 11
 P _wing/5/_dihed_design 6.199999809
 P _wing/5/_dihed_full_up 0.000000000
@@ -30539,9 +30539,9 @@ P _wing/7/_yawbr/count 10
 P _wing/7/_yawbr_hyd0123 0
 P _wing/8/_Croot 23.489999771
 P _wing/8/_Ctip 7.910000324
-P _wing/8/_afl_file_1 hstabroot.afl
-P _wing/8/_afl_file_2 hstabroot.afl
-P _wing/8/_afl_file_3 hstabtip.afl
+P _wing/8/_afl_file_1 NACA 0012 (symmetrical).afl
+P _wing/8/_afl_file_2 NACA 0012 (symmetrical).afl
+P _wing/8/_afl_file_3 NACA 0012 (symmetrical).afl
 P _wing/8/_ailn1/0 0
 P _wing/8/_ailn1/1 0
 P _wing/8/_ailn1/2 0
@@ -32342,9 +32342,9 @@ P _wing/8/_yawbr/count 10
 P _wing/8/_yawbr_hyd0123 0
 P _wing/9/_Croot 23.489999771
 P _wing/9/_Ctip 7.910000324
-P _wing/9/_afl_file_1 hstabroot.afl
-P _wing/9/_afl_file_2 hstabroot.afl
-P _wing/9/_afl_file_3 hstabtip.afl
+P _wing/9/_afl_file_1 NACA 0012 (symmetrical).afl
+P _wing/9/_afl_file_2 NACA 0012 (symmetrical).afl
+P _wing/9/_afl_file_3 NACA 0012 (symmetrical).afl
 P _wing/9/_ailn1/0 0
 P _wing/9/_ailn1/1 0
 P _wing/9/_ailn1/2 0
@@ -36084,7 +36084,7 @@ P acf/_elev2_v1 0.000000000
 P acf/_elev2_v2 0.000000000
 P acf/_elev_def_time 0.250000000
 P acf/_elev_tab 0.000000000
-P acf/_elev_trim_time 12.000000000
+P acf/_elev_trim_time 3.000000000
 P acf/_elev_with_flap_rat 0.000000000
 P acf/_engine_friction_ratio 1.000000000
 P acf/_engine_pwr_rat_from_crit_alt 0.000000000
@@ -36404,7 +36404,7 @@ P acf/_feathered_pitch 0.000000000
 P acf/_ff_rat_idle_JET 0.029999999
 P acf/_ff_rat_idle_PRP 0.250000000
 P acf/_ff_rat_idle_turbo 0.250000000
-P acf/_file_writer_version 124507
+P acf/_file_writer_version 124419
 P acf/_fixed_max/0 1.7E4
 P acf/_fixed_max/1 2E4
 P acf/_fixed_max/2 2.2E4
@@ -36509,7 +36509,7 @@ P acf/_flap2_roll_above_50 0
 P acf/_flap2_type 2
 P acf/_flap_EQ 1
 P acf/_flap_arm 0.000000000
-P acf/_flap_detents 7
+P acf/_flap_detents 6
 P acf/_flap_ext_time 32.000000000
 P acf/_flap_extend_protect 1
 P acf/_flap_pumps 1.000000000
@@ -36870,7 +36870,7 @@ P acf/_m_max 7.749919E5
 P acf/_m_shift 0.000000000
 P acf/_m_shift_dx 0.000000000
 P acf/_m_shift_dz 0.000000000
-P acf/_manual_rad_gyr 0
+P acf/_manual_rad_gyr 1
 P acf/_manual_reversion_rat 0.000000000
 P acf/_manufacturer Boeing
 P acf/_mast_bump_cyclic_ailn 0.000000000
