@@ -60,6 +60,8 @@ The Lua fixes are in the plugins; the flight-model corrections are in the aircra
 | 41 | Empty weight was the 777-300's 353,600 lb instead of the 777-300ER's 370,000 lb | Corrected the empty weight |
 | 42 | EGT green/red limits were Fahrenheit values (1750/1790) on a Celsius-configured EGT system | Converted to 954.4/976.7 °C |
 | 43 | Both CDUs stayed locked until the hidden README page received the code "BOEING", and Windows spawned an `mshta` nag pop-up while locked | Removed the unlock gate, README overlay and splash; the CDU boots straight to IDENT |
+| 44 | Autothrottle treated "both flight directors on" as "both flight directors off" | The FD-off test now requires both switches to be off |
+| 45 | Flap travel used the wrong segment time and scaled the rate with frame time twice, so movement was very slow and changed speed between detents | Each detent segment now uses its own travel time and true seconds-based rate |
 
 ---
 
@@ -108,6 +110,8 @@ The Lua fixes are in the plugins; the flight-model corrections are in the aircra
 41. **Empty weight** - the aircraft data carried the 777-300 empty weight of 353,600 lb. The 777-300ER operating empty weight of 370,000 lb is now used.
 42. **EGT limits** - the aircraft is configured for Celsius EGT, but the green/red limits were stored as Fahrenheit numbers (1750/1790). They are now 954.4 °C and 976.7 °C.
 43. **CDU unlock code** - the flight instruments/CDUs were gated behind a hidden README page that had to be given the code "BOEING" before any CDU key worked, and on Windows a nag pop-up was spawned while locked. The gate, the code-entry handler, the pop-up and the cockpit "READ THE README" overlay and texture are removed, and the CDU now boots straight to the normal IDENT page.
+44. **Autothrottle flight-director state** - the mode logic named its test `flt_dir_off` but compared both flight-director datarefs to 1 (on). That made the autothrottle think the flight directors were off whenever they were on, and vice versa. It now tests for both switches being 0, so SPD mode engages and releases on the correct interlock.
+45. **Flap movement rate** - the flap animation picked a time from the current detent rather than the segment being travelled, then multiplied that time by a fixed frame factor and divided by frame time again at the point of use. The result was inconsistent: some segments crawled and the full 0-to-30 travel took almost a minute. Movement now uses the actual degrees in each detent segment divided by that segment's travel time, applied once per frame; secondary and alternate modes keep their one-third rate. Full travel is about 20 seconds, with the short UP-to-1 and 1-to-5 segments moving quickly and the long 5-to-15 segment moving slowly, as on the real aircraft.
 
 ---
 
@@ -118,6 +122,7 @@ These are known gaps, but they are either dormant code (never loaded) or feature
 - `calc_stab_trim` (CG-MAC entry) - the UI binding that would call it is commented out.
 - `packL` / `packR` / `trimL` / `trimR` and `wai` / `eai_l` / `eai_r` - dead handlers that are never called.
 - `acarsSystem` and `posreport.lua` - dormant; their loads are commented out.
+- The FMC route/LEGS, VNAV, LNAV, PROGRESS, FIX, HOLD and ATC pages - these are upstream features that were never implemented (the keys deliberately show KEY/FUNCTION INOP), not defects that can be repaired by correcting a line of code.
 - Control-surface travel and the FBW thrust normalisation - these are tuning values with no single correct figure, so they were left as authored and need an in-sim pass.
 
 ---

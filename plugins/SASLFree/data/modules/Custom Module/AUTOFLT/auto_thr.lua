@@ -219,7 +219,7 @@ function updateMode(v_mode)
         end
     end
 
-    local flt_dir_off = get(flt_dir_pilot) == 1 and get(flt_dir_copilot) == 1
+    local flt_dir_off = get(flt_dir_pilot) == 0 and get(flt_dir_copilot) == 0
 
     if (v_mode < VERT_MODE_FLC_CLB or get(alt_acq) == 1 or 
         (get(ap_engaged) == 0 and flt_dir_off)) and 

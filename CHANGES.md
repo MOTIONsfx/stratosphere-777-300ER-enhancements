@@ -9,7 +9,7 @@ A record of the fixes and improvements made to this copy of the **Stratosphere S
 > Stratosphere Studios and their contributors. This repository only contains independent
 > bug fixes and one small added feature.
 
-Summary: **43 bug fixes and 1 new feature** (weather radar control page). Lua source and
+Summary: **45 bug fixes and 1 new feature** (weather radar control page). Lua source and
 aircraft flight-model data - no textures or models were modified.
 
 ---
@@ -59,6 +59,15 @@ aircraft flight-model data - no textures or models were modified.
 41. Corrected the empty weight from the 777-300 value of 353,600 lb to the 777-300ER operating empty weight of 370,000 lb.
 42. Converted the EGT green/red limits from Fahrenheit numbers (1750/1790) to Celsius (954.4/976.7 °C) to match the Celsius EGT configuration.
 43. Removed the CDU/README unlock code. The flight instruments and both CDUs used to stay dead until the hidden README page was given the code "BOEING", and on Windows a nag pop-up was spawned while locked. The gate, the code-entry handler, the `mshta` pop-up, and the cockpit "READ THE README" overlay and texture are all removed. The CDU now boots straight to the normal IDENT page like a regular 777.
+44. Fixed the autothrottle flight-director interlock being inverted. The test called `flt_dir_off` compared both flight directors to 1 (on), so the autothrottle saw the flight directors as off whenever they were on. It now requires both switches to be 0, which corrects SPD-mode engagement and release.
+45. Fixed flap movement. The animation chose a travel time from the current detent rather than the segment being moved through, then applied frame scaling twice. Movement was very slow and changed speed between detents. Each segment now uses its own degrees-per-second rate, secondary and alternate modes remain one-third speed, and full flap travel takes about 20 seconds.
+
+### Systems notes
+
+The flight-director and flap fixes address the two confirmed coding defects behind the
+reported autothrottle and flap behaviour. The remaining FMC limitation is upstream: route
+LEGS, VNAV, LNAV, PROGRESS, FIX, HOLD and ATC pages are not implemented, so those keys
+intentionally show KEY/FUNCTION INOP. Implementing them would be a new feature, not a bug fix.
 
 ### Flight-model notes
 
@@ -133,7 +142,9 @@ X-Plane cannot be launched here, so these remain to be verified on a real instal
 4. Confirm the EFIS `WXR` button still turns the display off and on.
 5. Load the aircraft and check that it trims, rotates and cruises sensibly with the new wing and tail airfoils (stall speed and cruise AoA are the main things to watch).
 6. Check that Weight & Balance reports about 370,000 lb empty and 320,770 lb of fuel at full load.
-7. Check that the EGT amber/red arcs start near 954/977 °C rather than 1750/1790.
+7. Move the flap handle through UP, 1, 5, 15, 20, 25 and 30. Full travel should take about 20 seconds and the rate should slow noticeably on the 5-to-15 segment.
+8. With the autopilot off, switch both flight directors on and engage SPD mode; the autothrottle should hold the MCP speed. Switching both flight directors off should release the mode.
+9. Check that the EGT amber/red arcs start near 954/977 °C rather than 1750/1790.
 
 ---
 
@@ -141,4 +152,5 @@ X-Plane cannot be launched here, so these remain to be verified on a real instal
 
 Known gaps left alone because they are dormant code or features that were never
 implemented: `calc_stab_trim`, `packL`/`packR`/`trimL`/`trimR`, `wai`/`eai_l`/`eai_r`,
-`acarsSystem` and `posreport.lua`. See `BUGFIXES.md` for details.
+`acarsSystem` and `posreport.lua`, plus the unimplemented FMC route/LEGS, VNAV, LNAV,
+PROGRESS, FIX, HOLD and ATC pages. See `BUGFIXES.md` for details.

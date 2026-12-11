@@ -1,6 +1,6 @@
 # stratosphere-777-300ER-enhancement
 
-A copy of the Stratosphere Studios 777-300ER with **43 high-confidence bug fixes** (40 Lua fixes and 3 flight-model data fixes) and one added **weather radar control page**.
+A copy of the Stratosphere Studios 777-300ER with **45 high-confidence bug fixes** (42 Lua fixes and 3 flight-model data fixes) and one added **weather radar control page**.
 
 After the fixes, all 114 Lua files still parse cleanly. The aircraft's original `README.md` is untouched.
 
@@ -150,6 +150,12 @@ The aircraft is configured for Celsius EGT, but the green/red limits held Fahren
 **43. CDU/README unlock code removed**
 The flight instruments and both CDUs used to stay dead until the hidden README page was given the code "BOEING", and on Windows a nag pop-up was spawned while locked. The unlock gate, the code-entry handler, the `mshta` pop-up, and the cockpit "READ THE README" overlay and texture are all removed. The CDU now boots straight to the normal IDENT page like a regular 777.
 
+**44. Autothrottle flight-director interlock**
+The test named `flt_dir_off` compared both flight directors to 1 (on), so the autothrottle treated the flight directors as off whenever they were on. It now requires both switches to be 0, correcting SPD-mode engagement and release.
+
+**45. Flap movement rate**
+The flap animation picked a travel time from the current detent instead of the segment being travelled, then applied frame scaling twice. Some segments crawled and full travel took almost a minute. Each segment now uses its own degrees-per-second rate; secondary and alternate modes stay at one-third speed, and full travel takes about 20 seconds.
+
 ## Added: weather radar control page
 
 The 777 ND is X-Plane's own EFIS map instrument (`EFIS_map_s_HM ND` in `777.acf`), so X-Plane 12.3+ draws weather radar returns on it directly. The aircraft already had radar installed in PlaneMaker and a working WXR button, but nothing ever selected a radar mode, so on a cold & dark start the ND stayed blank.
@@ -192,4 +198,5 @@ These are dormant code paths or features that were never implemented, so nothing
 - `calc_stab_trim` (CG-MAC entry) - no implementation exists; calls are now guarded.
 - `packL` / `packR` / `trimL` / `trimR` and `wai` / `eai_l` / `eai_r` - dead handlers that are never called.
 - `acarsSystem` and `posreport.lua` - dormant; their `dofile`s are commented out.
+- The FMC route/LEGS, VNAV, LNAV, PROGRESS, FIX, HOLD and ATC pages - upstream features that were never implemented. Those keys deliberately show KEY/FUNCTION INOP; this is not a one-line defect.
 - The center-CDU `idNum` ternary is unchanged: the backing arrays only contain L/R entries, so returning a third index would crash.

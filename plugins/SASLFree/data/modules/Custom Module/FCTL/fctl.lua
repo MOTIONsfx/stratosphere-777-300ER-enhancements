@@ -376,21 +376,40 @@ function SetFlapTarget()
 	end
 end
 
+function GetFlapRate(actual, target)
+	local pos = lim(actual, FLAP_STGS[#FLAP_STGS], FLAP_STGS[1])
+	local segment = 1
+	for i = 2, #FLAP_STGS - 1 do
+		if pos >= FLAP_STGS[i] then
+			segment = i
+		end
+	end
+	--When retracting, use the segment below the current detent immediately.
+	if target < actual and segment > 1 and pos == FLAP_STGS[segment] then
+		segment = segment - 1
+	end
+	local travel = FLAP_STGS[segment + 1] - FLAP_STGS[segment]
+	local duration = flap_times[segment]
+	if duration <= 0 then
+		return 0
+	end
+	return travel / duration
+end
+
 function GetFlapCurrent()
 	local target_l = 0
 	local target_r = 0
 	local actual_l = get(inbd_flap_L)
 	local actual_r = get(inbd_flap_R)
 	local step = 0
-	local closest = lim(GetClosestFlapSetting(), 7, 2)
 	if flap_sys_md == FLAP_MD_PRI then
 		target_l = get(flap_tgt)
 		target_r = target_l
-		step = flap_times[closest - 1] * 0.004
+		step = GetFlapRate(actual_l, target_l) * get(f_time)
 	elseif flap_sys_md == FLAP_MD_SEC then
 		target_l = get(flap_tgt)
 		target_r = target_l
-		step = flap_times[closest - 1] * 0.004 / 3
+		step = GetFlapRate(actual_l, target_l) * get(f_time) / 3
 	elseif flap_sys_md == FLAP_MD_ALTN then
 		if get(flap_altn_re) == FLAP_RE_SW_RETR then
 			target_l = 0
@@ -402,15 +421,15 @@ function GetFlapCurrent()
 			target_l = math.max(FLAP_ALTN_EXT_MAX, actual_l)
 			target_r = math.max(FLAP_ALTN_EXT_MAX, actual_r)
 		end
-		step = flap_times[closest - 1] * 0.004 / 3
+		step = GetFlapRate(actual_l, target_l) * get(f_time) / 3
 	end
 	local gtp_l = target_l
 	local gtp_r = target_r
 	if math.abs(target_l - actual_l) > 2*step then
-		gtp_l = actual_l + step * (-bool2num(target_l < actual_l) + bool2num(target_l > actual_l)) * get(f_time) / 0.0166
+		gtp_l = actual_l + step * (-bool2num(target_l < actual_l) + bool2num(target_l > actual_l))
 	end
 	if math.abs(target_r - actual_r) > 2*step then
-		gtp_r = actual_r + step * (-bool2num(target_r < actual_r) + bool2num(target_r > actual_r)) * get(f_time) / 0.0166
+		gtp_r = actual_r + step * (-bool2num(target_r < actual_r) + bool2num(target_r > actual_r))
 	end
 	return {gtp_l, gtp_r}
 end
