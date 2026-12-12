@@ -1,8 +1,17 @@
 # stratosphere-777-300ER-enhancement
 
+[![Discord](https://img.shields.io/badge/Discord-community%20chat-5865F2?logo=discord&logoColor=white)](https://discord.gg/9SUeY7FBx)
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
 A copy of the Stratosphere Studios 777-300ER with **45 high-confidence bug fixes** (42 Lua fixes and 3 flight-model data fixes) and one added **weather radar control page**.
 
 After the fixes, all 114 Lua files still parse cleanly. The aircraft's original `README.md` is untouched.
+
+## Community
+
+Got a question, a bug to report, or an idea for a fix? Drop into the Discord server: **https://discord.gg/9SUeY7FBx**
+
+Issues and pull requests here on GitHub are just as welcome — use whichever you prefer.
 
 ## Credits
 
